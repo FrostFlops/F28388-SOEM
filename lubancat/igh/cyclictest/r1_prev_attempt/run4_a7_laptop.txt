@@ -1,0 +1,2 @@
+WARN: not setting cpu_dma_latency to save battery power
+T: 0 (27989) P:90 I:1000 C:  20000 Min:      1 Act:   11 Avg:   10 Max:      26

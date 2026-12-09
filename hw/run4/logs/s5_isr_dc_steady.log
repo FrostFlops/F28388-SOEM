@@ -1,0 +1,286 @@
+CM 198.062 cyc 185000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 198.063 isr: entry 2117..2611 start 2108..2548 isr 82910..87790 exec 40270..44650 ns per -225..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 79829085
+CM 198.063 echo s2: ok 185000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +185000 =0 stall 0 jump 0 run 0 | lag 1:185000
+CM 198.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 185001 c1 behind max 0 notify-busy 185000 | lay-mism 0 | cost 2045/4820 ns
+CM 198.064 dc: err -4125/0/595 ns (min/avg/max of 1000) toff 1..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 198.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 199.062 cyc 186000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 199.063 isr: entry 2117..2606 start 2106..2549 isr 83000..87795 exec 40270..44650 ns per -235..305 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 80260168
+CM 199.063 echo s2: ok 186000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +186000 =0 stall 0 jump 0 run 0 | lag 1:186000
+CM 199.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 186001 c1 behind max 0 notify-busy 186000 | lay-mism 0 | cost 2045/4820 ns
+CM 199.064 dc: err -4046/1/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 6 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 199.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 200.062 cyc 187000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 200.063 isr: entry 2117..2620 start 2114..2548 isr 82910..87805 exec 40270..44650 ns per -240..310 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 80691250
+CM 200.063 echo s2: ok 187000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +187000 =0 stall 0 jump 0 run 0 | lag 1:187000
+CM 200.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 187001 c1 behind max 0 notify-busy 187000 | lay-mism 0 | cost 2045/4820 ns
+CM 200.064 dc: err -4006/-2/555 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 200.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 201.062 cyc 188000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 201.063 isr: entry 2117..2610 start 2106..2542 isr 83390..87795 exec 40270..44650 ns per -375..305 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 81123963
+CM 201.063 echo s2: ok 188000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +188000 =0 stall 0 jump 0 run 0 | lag 1:188000
+CM 201.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 188001 c1 behind max 0 notify-busy 188000 | lay-mism 0 | cost 2045/4820 ns
+CM 201.064 dc: err -4006/1/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 201.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 202.062 cyc 189000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 202.063 isr: entry 2117..2617 start 2115..2549 isr 82910..87800 exec 40270..44650 ns per -220..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 81555046
+CM 202.063 echo s2: ok 189000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +189000 =0 stall 0 jump 0 run 0 | lag 1:189000
+CM 202.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 189001 c1 behind max 0 notify-busy 189000 | lay-mism 0 | cost 2045/4820 ns
+CM 202.064 dc: err -4006/0/555 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 202.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+CM 203.062 cyc 190000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 203.063 isr: entry 2117..2613 start 2108..2546 isr 83400..87800 exec 40270..44650 ns per -220..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 81986126
+CM 203.063 isr hist start (ns): <2000:6 <3000:189994 <4000:1
+CM 203.063 isr hist entry (ns): <3000:189452 <4000:83 <6000:133 <8000:103 <12000:191 <16000:39
+CM 203.064 isr hist isr (us): 77:11 78:33 79:28 80:25 81:48 82:430 83:1407 84:317 85:1926 86:64120 87:121310 88:36 89:27 90:40 91:48 92:64 93:117 94:14
+CM 203.064 echo s2: ok 190000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +190000 =0 stall 0 jump 0 run 0 | lag 1:190000
+CM 203.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 190001 c1 behind max 0 notify-busy 190000 | lay-mism 0 | cost 2045/4820 ns
+CM 203.075 dc: err -4006/-1/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 203.087 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+C1: echo w 191064 irq 190380 resc 0 free 685 | pdi 0/0 s0 190383 live 1 mchg 1 | max 1315 t
+CM 204.062 cyc 191000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 204.063 isr: entry 2117..2616 start 2106..2550 isr 82985..87810 exec 40270..44650 ns per -240..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 82415440
+CM 204.063 echo s2: ok 191000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +191000 =0 stall 0 jump 0 run 0 | lag 1:191000
+CM 204.063 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 191001 c1 behind max 0 notify-busy 191000 | lay-mism 0 | cost 2045/4820 ns
+CM 204.064 dc: err -4166/0/595 ns (min/avg/max of 1000) toff 2..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 204.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 205.062 cyc 192000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 205.063 isr: entry 2117..12464 start 2107..2550 isr 77915..93990 exec 40270..50890 ns per -435..360 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 82849268
+CM 205.063 echo s2: ok 192000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +192000 =0 stall 0 jump 0 run 0 | lag 1:192000
+CM 205.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 192001 c1 behind max 0 notify-busy 192000 | lay-mism 0 | cost 2045/4820 ns
+CM 205.064 dc: err -4085/-1/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 205.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 206.062 cyc 193000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 206.063 isr: entry 2117..2615 start 2108..2545 isr 82985..87800 exec 40270..44650 ns per -280..330 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 83280352
+CM 206.063 echo s2: ok 193000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +193000 =0 stall 0 jump 0 run 0 | lag 1:193000
+CM 206.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 193001 c1 behind max 0 notify-busy 193000 | lay-mism 0 | cost 2045/4820 ns
+CM 206.064 dc: err -4125/1/594 ns (min/avg/max of 1000) toff 2..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 206.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+CM 207.062 cyc 194000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 207.063 isr: entry 2117..2616 start 2107..2542 isr 83010..87800 exec 40270..44650 ns per -245..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 83711439
+CM 207.063 echo s2: ok 194000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +194000 =0 stall 0 jump 0 run 0 | lag 1:194000
+CM 207.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 194001 c1 behind max 0 notify-busy 194000 | lay-mism 0 | cost 2045/4820 ns
+CM 207.064 dc: err -4165/-1/595 ns (min/avg/max of 1000) toff 1..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 207.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 208.062 cyc 195000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 208.063 isr: entry 2117..2617 start 2112..2549 isr 82990..87800 exec 40270..44650 ns per -240..315 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 84142524
+CM 208.063 echo s2: ok 195000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +195000 =0 stall 0 jump 0 run 0 | lag 1:195000
+CM 208.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 195001 c1 behind max 0 notify-busy 195000 | lay-mism 0 | cost 2045/4820 ns
+CM 208.064 dc: err -4046/0/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 208.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+CM 209.062 cyc 196000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 209.063 isr: entry 2117..2604 start 2114..2547 isr 83375..87795 exec 40270..44650 ns per -220..320 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 84573599
+CM 209.063 echo s2: ok 196000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +196000 =0 stall 0 jump 0 run 0 | lag 1:196000
+CM 209.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 196001 c1 behind max 0 notify-busy 196000 | lay-mism 0 | cost 2045/4820 ns
+CM 209.064 dc: err -4046/1/555 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 209.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 210.062 cyc 197000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 210.063 isr: entry 2117..2612 start 2106..2550 isr 82950..87915 exec 40270..44650 ns per -380..415 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 85004935
+CM 210.063 echo s2: ok 197000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +197000 =0 stall 0 jump 0 run 0 | lag 1:197000
+CM 210.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 197001 c1 behind max 0 notify-busy 197000 | lay-mism 0 | cost 2045/4930 ns
+CM 210.064 dc: err -4086/-1/635 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 210.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 211.062 cyc 198000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 211.063 isr: entry 2117..2615 start 2106..2541 isr 83040..87920 exec 40270..44650 ns per -295..360 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 85435975
+CM 211.063 echo s2: ok 198000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +198000 =0 stall 0 jump 0 run 0 | lag 1:198000
+CM 211.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 198001 c1 behind max 0 notify-busy 198000 | lay-mism 0 | cost 2045/4930 ns
+CM 211.064 dc: err -4166/0/595 ns (min/avg/max of 1000) toff 2..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 211.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 212.062 cyc 199000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 212.063 isr: entry 2117..2618 start 2108..2549 isr 83105..87920 exec 40270..44650 ns per -230..400 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 85867018
+CM 212.063 echo s2: ok 199000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +199000 =0 stall 0 jump 0 run 0 | lag 1:199000
+CM 212.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 199001 c1 behind max 0 notify-busy 199000 | lay-mism 0 | cost 2045/4930 ns
+CM 212.064 dc: err -4006/0/594 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 212.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+CM 213.062 cyc 200000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 213.063 isr: entry 2117..2617 start 2111..2550 isr 83030..87905 exec 40270..44650 ns per -225..415 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 86298055
+CM 213.063 isr hist start (ns): <2000:6 <3000:199994 <4000:1
+CM 213.064 isr hist entry (ns): <3000:199426 <4000:89 <6000:139 <8000:107 <12000:200 <16000:40
+CM 213.064 isr hist isr (us): 77:12 78:34 79:29 80:26 81:50 82:435 83:1504 84:321 85:1929 86:64918 87:130383 88:37 89:28 90:41 91:51 92:67 93:122 94:14
+CM 213.064 echo s2: ok 200000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +200000 =0 stall 0 jump 0 run 0 | lag 1:200000
+CM 213.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 200001 c1 behind max 0 notify-busy 200000 | lay-mism 0 | cost 2045/4930 ns
+CM 213.074 dc: err -4205/0/595 ns (min/avg/max of 1000) toff 1..49 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 213.086 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+C1: echo w 201234 irq 200549 resc 0 free 685 | pdi 0/0 s0 200553 live 1 mchg 1 | max 1315 t
+CM 214.062 cyc 201000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 214.063 isr: entry 2117..11271 start 2111..2544 isr 78005..94120 exec 40270..50890 ns per -275..425 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 86728716
+CM 214.063 echo s2: ok 201000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +201000 =0 stall 0 jump 0 run 0 | lag 1:201000
+CM 214.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 201001 c1 behind max 0 notify-busy 201000 | lay-mism 0 | cost 2045/4930 ns
+CM 214.064 dc: err -4125/-3/595 ns (min/avg/max of 1000) toff 2..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 214.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+CM 215.062 cyc 202000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 215.063 isr: entry 2117..13327 start 1807..2548 isr 81515..88305 exec 40270..50890 ns per -515..540 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 87159808
+CM 215.063 echo s2: ok 202000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +202000 =0 stall 0 jump 0 run 0 | lag 1:202000
+CM 215.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 202001 c1 behind max 0 notify-busy 202000 | lay-mism 0 | cost 2045/4930 ns
+CM 215.064 dc: err -4005/3/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 215.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 216.062 cyc 203000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 216.063 isr: entry 2117..2619 start 2111..2550 isr 83125..87920 exec 40270..44650 ns per -250..290 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 87590850
+CM 216.063 echo s2: ok 203000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +203000 =0 stall 0 jump 0 run 0 | lag 1:203000
+CM 216.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 203001 c1 behind max 0 notify-busy 203000 | lay-mism 0 | cost 2045/4930 ns
+CM 216.064 dc: err -4046/1/635 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 216.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 217.062 cyc 204000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 217.063 isr: entry 2117..2616 start 2111..2548 isr 83505..87915 exec 40270..44650 ns per -225..430 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 88021901
+CM 217.063 echo s2: ok 204000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +204000 =0 stall 0 jump 0 run 0 | lag 1:204000
+CM 217.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 204001 c1 behind max 0 notify-busy 204000 | lay-mism 0 | cost 2045/4930 ns
+CM 217.064 dc: err -3966/0/595 ns (min/avg/max of 1000) toff 2..46 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 217.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 218.062 cyc 205000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 218.063 isr: entry 2117..2617 start 2109..2545 isr 83150..87920 exec 40270..44650 ns per -240..415 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 88455145
+CM 218.063 echo s2: ok 205000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +205000 =0 stall 0 jump 0 run 0 | lag 1:205000
+CM 218.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 205001 c1 behind max 0 notify-busy 205000 | lay-mism 0 | cost 2045/4930 ns
+CM 218.064 dc: err -4046/0/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 218.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 219.062 cyc 206000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 219.063 isr: entry 2117..2618 start 2110..2549 isr 83125..87930 exec 40270..44650 ns per -225..370 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 88886188
+CM 219.063 echo s2: ok 206000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +206000 =0 stall 0 jump 0 run 0 | lag 1:206000
+CM 219.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 206001 c1 behind max 0 notify-busy 206000 | lay-mism 0 | cost 2045/4930 ns
+CM 219.064 dc: err -4086/1/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 219.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 220.062 cyc 207000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 220.063 isr: entry 2117..2617 start 2110..2550 isr 83520..87935 exec 40270..44650 ns per -230..340 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 89317233
+CM 220.063 echo s2: ok 207000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +207000 =0 stall 0 jump 0 run 0 | lag 1:207000
+CM 220.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 207001 c1 behind max 0 notify-busy 207000 | lay-mism 0 | cost 2045/4930 ns
+CM 220.064 dc: err -4046/0/594 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 220.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 221.062 cyc 208000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 221.063 isr: entry 2117..2616 start 2108..2549 isr 83045..87910 exec 40270..44650 ns per -230..400 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 89748279
+CM 221.063 echo s2: ok 208000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +208000 =0 stall 0 jump 0 run 0 | lag 1:208000
+CM 221.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 208001 c1 behind max 0 notify-busy 208000 | lay-mism 0 | cost 2045/4930 ns
+CM 221.064 dc: err -4046/0/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 221.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 222.062 cyc 209000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 222.063 isr: entry 2117..2598 start 2111..2547 isr 83505..87920 exec 40270..44650 ns per -270..240 ns load 8.75 % (n 1000) | late 0 early 0 checks 0 bg 90182494
+CM 222.063 echo s2: ok 209000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +209000 =0 stall 0 jump 0 run 0 | lag 1:209000
+CM 222.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 209001 c1 behind max 0 notify-busy 209000 | lay-mism 0 | cost 2045/4930 ns
+CM 222.064 dc: err -4045/-2/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 222.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 223.062 cyc 210000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 223.063 isr: entry 2117..2616 start 2111..2550 isr 83130..87920 exec 40270..44650 ns per -225..430 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 90613540
+CM 223.064 isr hist start (ns): <2000:7 <3000:209993 <4000:1
+CM 223.064 isr hist entry (ns): <3000:209401 <4000:91 <6000:146 <8000:114 <12000:208 <16000:41
+CM 223.064 isr hist isr (us): 77:12 78:35 79:30 80:27 81:52 82:438 83:1604 84:325 85:1930 86:65679 87:139493 88:40 89:28 90:44 91:51 92:71 93:125 94:17
+CM 223.064 echo s2: ok 210000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +210000 =0 stall 0 jump 0 run 0 | lag 1:210000
+CM 223.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 210001 c1 behind max 0 notify-busy 210000 | lay-mism 0 | cost 2045/4930 ns
+CM 223.074 dc: err -4006/-1/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 223.086 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+C1: echo w 211404 irq 210719 resc 0 free 685 | pdi 0/0 s0 210722 live 1 mchg 1 | max 1315 t
+CM 224.062 cyc 211000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 224.063 isr: entry 2117..12896 start 2107..2550 isr 78640..94040 exec 40270..50890 ns per -255..430 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 91042988
+CM 224.064 echo s2: ok 211000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +211000 =0 stall 0 jump 0 run 0 | lag 1:211000
+CM 224.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 211001 c1 behind max 0 notify-busy 211000 | lay-mism 0 | cost 2045/4930 ns
+CM 224.064 dc: err -4086/4/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 224.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 225.062 cyc 212000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 225.063 isr: entry 2117..2615 start 2106..2550 isr 83050..88830 exec 40270..44650 ns per -240..370 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 91474028
+CM 225.064 echo s2: ok 212000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +212000 =0 stall 0 jump 0 run 0 | lag 1:212000
+CM 225.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 212001 c1 behind max 0 notify-busy 212000 | lay-mism 0 | cost 2045/4930 ns
+CM 225.064 dc: err -4085/-1/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 225.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 226.062 cyc 213000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 226.063 isr: entry 2117..2618 start 2110..2545 isr 83130..88365 exec 40270..44650 ns per -250..360 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 91905067
+CM 226.064 echo s2: ok 213000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +213000 =0 stall 0 jump 0 run 0 | lag 1:213000
+CM 226.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 213001 c1 behind max 0 notify-busy 213000 | lay-mism 0 | cost 2045/4930 ns
+CM 226.064 dc: err -4125/0/595 ns (min/avg/max of 1000) toff 1..48 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 226.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 227.062 cyc 214000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 227.063 isr: entry 2117..2618 start 2109..2548 isr 83150..88345 exec 40270..44650 ns per -260..440 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 92336962
+CM 227.064 echo s2: ok 214000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +214000 =0 stall 0 jump 0 run 0 | lag 1:214000
+CM 227.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 214001 c1 behind max 0 notify-busy 214000 | lay-mism 0 | cost 2045/4930 ns
+CM 227.064 dc: err -4006/0/595 ns (min/avg/max of 1000) toff 2..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 227.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 228.062 cyc 215000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 228.063 isr: entry 2117..2618 start 2111..2550 isr 83490..88345 exec 40270..44650 ns per -250..420 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 92767994
+CM 228.064 echo s2: ok 215000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +215000 =0 stall 0 jump 0 run 0 | lag 1:215000
+CM 228.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 215001 c1 behind max 0 notify-busy 215000 | lay-mism 0 | cost 2045/4930 ns
+CM 228.064 dc: err -4006/0/555 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 228.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 229.062 cyc 216000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 229.063 isr: entry 2117..2612 start 2110..2548 isr 83105..88800 exec 40270..44650 ns per -225..420 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 93199034
+CM 229.064 echo s2: ok 216000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +216000 =0 stall 0 jump 0 run 0 | lag 1:216000
+CM 229.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 216001 c1 behind max 0 notify-busy 216000 | lay-mism 0 | cost 2045/4930 ns
+CM 229.064 dc: err -4085/0/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 229.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 230.062 cyc 217000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 230.063 isr: entry 2117..2618 start 2106..2550 isr 83120..88795 exec 40270..45590 ns per -240..415 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 93630075
+CM 230.064 echo s2: ok 217000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +217000 =0 stall 0 jump 0 run 0 | lag 1:217000
+CM 230.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 217001 c1 behind max 0 notify-busy 217000 | lay-mism 0 | cost 2045/4930 ns
+CM 230.064 dc: err -4085/0/635 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 230.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 231.062 cyc 218000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 231.063 isr: entry 2117..2610 start 2107..2550 isr 83035..88815 exec 40270..45590 ns per -225..360 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 94062942
+CM 231.064 echo s2: ok 218000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +218000 =0 stall 0 jump 0 run 0 | lag 1:218000
+CM 231.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 218001 c1 behind max 0 notify-busy 218000 | lay-mism 0 | cost 2045/4930 ns
+CM 231.064 dc: err -4045/0/635 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 231.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 232.062 cyc 219000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 232.063 isr: entry 2117..2618 start 2107..2547 isr 83505..88795 exec 40270..45590 ns per -220..415 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 94493980
+CM 232.064 echo s2: ok 219000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +219000 =0 stall 0 jump 0 run 0 | lag 1:219000
+CM 232.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 219001 c1 behind max 0 notify-busy 219000 | lay-mism 0 | cost 2045/4930 ns
+CM 232.064 dc: err -4006/0/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 232.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 233.062 cyc 220000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 233.063 isr: entry 2117..2615 start 2112..2546 isr 83115..88800 exec 40270..45590 ns per -225..425 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 94925020
+CM 233.064 isr hist start (ns): <2000:7 <3000:219993 <4000:1
+CM 233.064 isr hist entry (ns): <3000:219377 <4000:94 <6000:151 <8000:119 <12000:218 <16000:42
+CM 233.064 isr hist isr (us): 77:12 78:37 79:30 80:28 81:54 82:441 83:1705 84:327 85:1935 86:66527 87:148509 88:50 89:28 90:45 91:53 92:74 93:128 94:18
+CM 233.064 echo s2: ok 220000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +220000 =0 stall 0 jump 0 run 0 | lag 1:220000
+CM 233.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 220001 c1 behind max 0 notify-busy 220000 | lay-mism 0 | cost 2045/4930 ns
+CM 233.074 dc: err -4086/-1/595 ns (min/avg/max of 1000) toff 1..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 233.087 dc diff s2: -3/0/2 ns (min/avg/max of 100) fail 0
+C1: echo w 221574 irq 220889 resc 0 free 685 | pdi 0/0 s0 220892 live 1 mchg 1 | max 1315 t
+CM 234.062 cyc 221000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 234.063 isr: entry 2117..12957 start 2112..2587 isr 78450..94140 exec 40270..50890 ns per -340..370 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 95354471
+CM 234.064 echo s2: ok 221000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +221000 =0 stall 0 jump 0 run 0 | lag 1:221000
+CM 234.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 221001 c1 behind max 0 notify-busy 221000 | lay-mism 0 | cost 2045/4930 ns
+CM 234.064 dc: err -4046/2/1354 ns (min/avg/max of 1000) toff -6..47 ns iterm 6 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 234.064 dc diff s2: -2/0/1 ns (min/avg/max of 99) fail 0
+CM 235.062 cyc 222000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3196 ns exec 40270..51835 ns per -376110..860 ns
+CM 235.063 isr: entry 2117..2612 start 2111..2528 isr 84155..88855 exec 40960..45590 ns per -280..250 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 95788302
+CM 235.064 echo s2: ok 222000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +222000 =0 stall 0 jump 0 run 0 | lag 1:222000
+CM 235.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 222001 c1 behind max 0 notify-busy 222000 | lay-mism 0 | cost 2045/4930 ns
+CM 235.064 dc: err -3365/-2/1314 ns (min/avg/max of 1000) toff -6..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 235.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 236.062 cyc 223000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 236.063 isr: entry 2117..12916 start 2111..3282 isr 78640..94135 exec 40960..50890 ns per -960..1020 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 96219497
+CM 236.064 echo s2: ok 223000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +223000 =0 stall 0 jump 0 run 0 | lag 1:223000
+CM 236.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 223001 c1 behind max 0 notify-busy 223000 | lay-mism 0 | cost 2045/4930 ns
+CM 236.064 dc: err -3366/0/1354 ns (min/avg/max of 1000) toff -6..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 236.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 237.062 cyc 224000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 237.063 isr: entry 2117..2618 start 2107..2548 isr 83680..87930 exec 40960..44650 ns per -280..430 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 96650537
+CM 237.064 echo s2: ok 224000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +224000 =0 stall 0 jump 0 run 0 | lag 1:224000
+CM 237.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 224001 c1 behind max 0 notify-busy 224000 | lay-mism 0 | cost 2045/4930 ns
+CM 237.064 dc: err -3485/0/635 ns (min/avg/max of 1000) toff 1..41 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 237.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 238.062 cyc 225000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 238.063 isr: entry 2117..2618 start 2109..2546 isr 84175..87915 exec 40960..44650 ns per -240..240 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 97081588
+CM 238.064 echo s2: ok 225000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +225000 =0 stall 0 jump 0 run 0 | lag 1:225000
+CM 238.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 225001 c1 behind max 0 notify-busy 225000 | lay-mism 0 | cost 2045/4930 ns
+CM 238.064 dc: err -3365/1/635 ns (min/avg/max of 1000) toff 1..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 238.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+CM 239.062 cyc 226000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 239.063 isr: entry 2118..2620 start 2111..2538 isr 84185..87920 exec 40960..44650 ns per -225..430 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 97512636
+CM 239.064 echo s2: ok 226000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +226000 =0 stall 0 jump 0 run 0 | lag 1:226000
+CM 239.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 226001 c1 behind max 0 notify-busy 226000 | lay-mism 0 | cost 2045/4930 ns
+CM 239.064 dc: err -3365/0/595 ns (min/avg/max of 1000) toff 1..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 239.064 dc diff s2: -1/0/1 ns (min/avg/max of 100) fail 0
+CM 240.062 cyc 227000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 240.063 isr: entry 2117..2616 start 2106..2549 isr 83760..87930 exec 40960..44650 ns per -235..385 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 97944155
+CM 240.064 echo s2: ok 227000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +227000 =0 stall 0 jump 0 run 0 | lag 1:227000
+CM 240.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 227001 c1 behind max 0 notify-busy 227000 | lay-mism 0 | cost 2045/4930 ns
+CM 240.064 dc: err -3526/0/594 ns (min/avg/max of 1000) toff 2..42 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 240.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 241.062 cyc 228000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 241.063 isr: entry 2117..2618 start 2106..2550 isr 84135..87935 exec 40960..44650 ns per -225..240 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 98375200
+CM 241.064 echo s2: ok 228000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +228000 =0 stall 0 jump 0 run 0 | lag 1:228000
+CM 241.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 228001 c1 behind max 0 notify-busy 228000 | lay-mism 0 | cost 2045/4930 ns
+CM 241.064 dc: err -3405/0/595 ns (min/avg/max of 1000) toff 1..41 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 241.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 242.062 cyc 229000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 242.063 isr: entry 2117..2618 start 2111..2550 isr 83755..87920 exec 40960..44650 ns per -230..240 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 98806249
+CM 242.064 echo s2: ok 229000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +229000 =0 stall 0 jump 0 run 0 | lag 1:229000
+CM 242.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 229001 c1 behind max 0 notify-busy 229000 | lay-mism 0 | cost 2045/4930 ns
+CM 242.064 dc: err -3406/-1/635 ns (min/avg/max of 1000) toff 1..41 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 242.064 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0

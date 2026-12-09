@@ -1,0 +1,5 @@
+# Upstream SOEM version this port is built and verified against.
+# First token of the first non-comment line = commit (prefix allowed).
+# tools/gen_ec_options.py --pin refuses to build any other commit; update this
+# line only after the upgrade review in cm/soem_port/UPSTREAM.md.
+49fc34923b97 v2.0.1 https://github.com/OpenEtherCATsociety/SOEM

@@ -1,0 +1,50 @@
+# ---- build outputs ---------------------------------------------------------
+cm/out/
+__pycache__/
+*.pyc
+**/obj/
+**/obj_*/
+**/out/
+**/out[0-9]*/
+**/gen/
+**/gen_*/
+*.obj
+*.o
+*.a
+*.out
+*.map
+*_linkInfo.xml
+*.elf
+
+# ---- hardware run snapshots: images stay local -------------------------------
+# tracked: hw/run*/RESULTS.md, hw/run*/SHA256SUMS.txt, hw/run*/logs/*.log
+hw/run*/*/
+!hw/run*/logs/
+hw/run*/logs/*
+!hw/run*/logs/*.log
+hw/run2_STALE_prefix_do_not_flash/
+hw/specs/
+hw/sii/backup_*.bin
+
+# ---- third-party documents (not ours to redistribute) -----------------------
+research/esc_datasheet/
+research/04_work/
+*.pdf
+
+# ---- captures, local logs ----------------------------------------------------
+*.pcap
+*.pcapng
+*.log
+!hw/run*/logs/*.log
+lubancat/xval/logs/
+lubancat/logs_soem_sim/
+lubancat/igh/logs/
+cm/soem_port/test/host/results/
+
+# ---- local tools / editors ---------------------------------------------------
+.vscode/
+.idea/
+*.swp
+
+# third-party file copied by a research probe (CherryECAT, Apache-2.0): fetch it from upstream instead
+research/cherryecat_compile_probe/cfg/ec_config.h

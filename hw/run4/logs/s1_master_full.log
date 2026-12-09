@@ -1,0 +1,26 @@
+CM 71.039 cyc 58001 wkc 3/3 err 0 noframe 0 overrun 0 lat 0..1864 ns exec 39430..43090 ns per -1860..329005 ns
+CM 71.039 echo s2: ok 58000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +57296 =704 stall 0 jump 0 run 1 | lag 1:56984 2:1016
+CM 71.039 dc: err -3870/-23/1490 ns (min/avg/max of 1001) toff -7..46 ns iterm 8 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 71.039 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 72.039 cyc 59001 wkc 3/3 err 0 noframe 0 overrun 0 lat 0..1864 ns exec 39430..43090 ns per -1860..329005 ns
+CM 72.039 echo s2: ok 59000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +58284 =716 stall 0 jump 0 run 1 | lag 1:57968 2:1032
+CM 72.039 dc: err -3631/8/1530 ns (min/avg/max of 1000) toff -8..44 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 72.039 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 73.039 cyc 60001 wkc 3/3 err 0 noframe 0 overrun 0 lat 0..1864 ns exec 38860..43090 ns per -1860..329005 ns
+CM 73.039 echo s2: ok 60000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +59272 =728 stall 0 jump 0 run 1 | lag 1:58951 2:1049
+CM 73.039 dc: err -4551/18/1570 ns (min/avg/max of 1000) toff -8..52 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 73.040 dc diff s2: -2/0/1 ns (min/avg/max of 99) fail 0
+CM 74.039 cyc 61001 wkc 3/3 err 0 noframe 0 overrun 0 lat 0..1864 ns exec 38860..43090 ns per -1860..329005 ns
+CM 74.039 echo s2: ok 61000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +60260 =740 stall 0 jump 0 run 1 | lag 1:59935 2:1065
+CM 74.039 dc: err -4030/-6/1490 ns (min/avg/max of 1000) toff -7..47 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 74.040 dc diff s2: -2/0/2 ns (min/avg/max of 100) fail 0
+
+C1: ecat_cpu1 companion, SYSCLK=200000000 CMCLK=125000000 config=FLASH
+C1: WARNING: CM already out of reset (CPU1 restarted alone, or released by a debugger): J4 PHY not reset, handshake kept; a running CM is not restarted (reset the device to start a new CM image)
+C1: ESC init flags=0x000F
+C1: ENETCLK=100MHz, J4 MII pinmux, PHY reset high, flags=0x0037; booting CM from flash sector 0
+C1: boot command sent (CM was already out of reset)
+CM 0.000 ecat_cm_master CM_FLASH built with TI ARM C/C++ Compiler                   v20.2.7.LTS, C2000Ware 26.02.00.00
+CM 0.507 cpu1: flags=0x0037 sysclk=200000000 cmclk=125000000 enetclk=100000000 (heartbeat advancing)
+CM 0.507 SOEM slaveinfo + cyclic: ecx_init("emac0"), context 31816 bytes, IOmap 4096 bytes, EC_MAXSLAVE 9 EC_MAXBUF 4
+CM 0.507 options: identity policy 2 (2 table entries), echo check 1, DC 1

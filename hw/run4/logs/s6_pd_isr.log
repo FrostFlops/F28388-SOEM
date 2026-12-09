@@ -1,0 +1,281 @@
+CM 255.062 cyc 242000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 255.063 isr: entry 2117..2614 start 2109..2549 isr 84185..87930 exec 40960..44650 ns per -240..360 ns load 8.73 % (n 1000) | late 0 early 0 checks 0 bg 104410548
+CM 255.064 echo s2: ok 242000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +242000 =0 stall 0 jump 0 run 0 | lag 1:242000
+CM 255.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 242001 c1 behind max 0 notify-busy 242000 | lay-mism 0 | cost 2045/4930 ns
+CM 255.064 dc: err -3365/1/594 ns (min/avg/max of 1000) toff 2..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 255.064 dc diff s2: -3/0/2 ns (min/avg/max of 100) fail 0
+CM 256.062 cyc 243000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 256.063 isr: entry 2117..2618 start 2110..2547 isr 84190..87930 exec 40960..44650 ns per -240..415 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 104841582
+CM 256.064 echo s2: ok 243000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +243000 =0 stall 0 jump 0 run 0 | lag 1:243000
+CM 256.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 243001 c1 behind max 0 notify-busy 243000 | lay-mism 0 | cost 2045/4930 ns
+CM 256.064 dc: err -3366/-1/595 ns (min/avg/max of 1000) toff 1..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 256.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 257.062 cyc 244000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 257.063 isr: entry 2118..2615 start 2110..2547 isr 84185..87940 exec 40960..44650 ns per -280..280 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 105273680
+CM 257.064 echo s2: ok 244000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +244000 =0 stall 0 jump 0 run 0 | lag 1:244000
+CM 257.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 244001 c1 behind max 0 notify-busy 244000 | lay-mism 0 | cost 2045/4930 ns
+CM 257.064 dc: err -3366/0/634 ns (min/avg/max of 1000) toff 1..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 257.064 dc diff s2: -2/0/1 ns (min/avg/max of 100) fail 0
+CM 258.062 cyc 245000 wkc 3/3 err 0 noframe 0 overrun 0 lat 1600..3282 ns exec 40270..51835 ns per -376110..1020 ns
+CM 258.063 isr: entry 2117..2620 start 2112..2550 isr 84190..87935 exec 40960..44650 ns per -225..290 ns load 8.74 % (n 1000) | late 0 early 0 checks 0 bg 105704717
+CM 258.064 echo s2: ok 245000 stale 0 mism 0 skip 0 warm 1 notop 0 | cnt +245000 =0 stall 0 jump 0 run 0 | lag 1:245000
+CM 258.064 pd: owner app (chg 0 lost 0) c1 absent | out new 0 reuse 0 skip 0 torn 0 | age 0/0/0 us (cpu1 write -> send) | in pub 245001 c1 behind max 0 notify-busy 245000 | lay-mism 0 | cost 2045/4930 ns
+CM 258.064 dc: err -3366/1/635 ns (min/avg/max of 1000) toff 1..40 ns iterm 7 ns coarse 1 (rej 0) lock 1 (lost 0) skip 0 slow 0 jump 0
+CM 258.064 dc diff s2: -1/0/2 ns (min/avg/max of 100) fail 0
+
+C1: ecat_cpu1 companion, SYSCLK=200000000 CMCLK=125000000 config=FLASH
+C1: WARNING: CM already out of reset (CPU1 restarted alone, or released by a debugger): J4 PHY not reset, handshake kept; a running CM is not restarted (reset the device to start a new CM image)
+C1: ESC init flags=0x000F, echo: SYNC0 irq, else SM0 irq
+C1: ENETCLK=100MHz, J4 MII pinmux, PHY reset high, flags=0x0037; booting CM from flash sector 0
+C1: boot command sent (CM was already out of reset)
+C1: process-data demo: 1 kHz CPU timer 0, slave "C2K_ESC_TEST"
+CM 0.000 ecat_cm_isr CM_FLASH built with TI ARM C/C++ Compiler                   v20.2.7.LTS, C2000Ware 26.02.00.00
+CM 0.515 cpu1: flags=0x0037 sysclk=200000000 cmclk=125000000 enetclk=100000000 (heartbeat advancing)
+CM 0.515 SOEM slaveinfo + cyclic: ecx_init("emac0"), context 31816 bytes, IOmap 4096 bytes, EC_MAXSLAVE 9 EC_MAXBUF 4
+CM 0.515 options: identity policy 1 (2 table entries), echo check 1, DC 0
+CM 0.515 options: cycle in a timer interrupt (APP_ISR), wake-up 20 us before the deadline, PD 1, mailbox test 0 ms
+C1: pd tick 1000: no master layout yet (CM not cyclic)
+C1: pd tick 2000: no master layout yet (CM not cyclic)
+C1: pd tick 3000: no master layout yet (CM not cyclic)
+C1: pd tick 4000: no master layout yet (CM not cyclic)
+C1: pd tick 5000: no master layout yet (CM not cyclic)
+C1: pd tick 6000: no master layout yet (CM not cyclic)
+C1: pd tick 7000: no master layout yet (CM not cyclic)
+C1: pd tick 8000: no master layout yet (CM not cyclic)
+C1: pd tick 9000: no master layout yet (CM not cyclic)
+C1: pd tick 10000: no master layout yet (CM not cyclic)
+C1: pd tick 11000: no master layout yet (CM not cyclic)
+C1: pd tick 12000: no master layout yet (CM not cyclic)
+CM 12.303 identity check: 2 slave(s), 2 expected, 0 mismatch(es), 0 missing: ok
+CM 12.319 2 slave(s), expected WKC 3, IOmap 8 bytes (O 4, I 4, 1 segment(s))
+CM 12.319 slave 1: "? M:0000059d I:10003201" man 0x0000059d id 0x10003201 rev 0x00000001
+CM 12.319   state SAFE-OP (0x04) AL status 0x0000 No error
+CM 12.319   out 0 bits, in 0 bits, DC yes, delay 0 ns, addr 0x1001, ports 1.1.0.0
+CM 12.319   mailbox proto 0x00 wr 0 rd 0
+CM 12.349 slave 2: "C2K_ESC_TEST" man 0x0000059d id 0x10003201 rev 0x00000100
+CM 12.350   state SAFE-OP (0x04) AL status 0x0000 No error
+CM 12.350   out 32 bits, in 32 bits, DC yes, delay 640 ns, addr 0x1002, ports 1.0.0.0
+CM 12.350   mailbox proto 0x00 wr 0 rd 0
+CM 12.373 echo check: slave 2 "C2K_ESC_TEST" (32 out / 32 in bits): out w0 = cycle, in w0 = counter, in w1 = echo, lag 1..8 ok, on
+CM 12.373 cyclic loop: period 1000 us, rx timeout 500 us, expected WKC 3
+CM 12.373 pd: layout 0xa367131d: 2 slave(s), O 4 I 4 bytes, cycle 1000000 ns; CPU1 timeout 10000 us, loss policy app, IPC flag 0x10 on
+CM 12.373 pd: slave 2: out off 0 bits 32.0, in off 0 bits 32.0
+CM 12.376 cycle interrupt: CPU timer 0 at 125000000 Hz (measured 125006623), NVIC level 1 (read back 1), BASEPRI lock 0x20, VTOR 0x1fffe800, PRIMASK was 0
+CM 12.376 scope: GPIO27 = J2-7 high send..receive, GPIO9 = J2-3 high in the interrupt (GND J2-8 / J2-4): NOT handed over by CPU1 (ecat_cpu1_esc_scope does it): no signal
+CM 12.436 all slaves OP
+CM 12.436 cycle interrupt: on, wake-up 20000 ns before each deadline, then wait; main loop: state check, log
+C1: pd tick 13000 slave 2 | in new 640 same 65 miss 0 busy 0 inval 0 c1-frames 640 | pub->read 975..980 send->read 1025..1026 us exec 47 us | frame lag 2:640
+C1: pd echo s2 ok 639 stale 0 mism 0 warm 1 foreign 0 notop 0 | lag 3:639 | cnt +639 =0 jump 0 run 0
+CM 13.436 cyc 1000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41825..45480 ns per -280..360 ns
+CM 13.438 isr: entry 2200..2730 start 2215..2650 isr 75310..79750 exec 41825..45480 ns per -280..360 ns load 7.91 % (n 1001) | late 0 early 0 checks 0 bg 466398
+CM 13.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 13.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1001 reuse 0 skip 0 torn 0 | age 967/967/973 us (cpu1 write -> send) | in pub 1001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4360 ns
+C1: pd tick 14000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 14.436 cyc 2000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -370..360 ns
+CM 14.438 isr: entry 2200..2735 start 2215..2650 isr 75090..79860 exec 41270..45480 ns per -370..350 ns load 7.93 % (n 1000) | late 0 early 0 checks 0 bg 931887
+CM 14.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 14.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 2001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4475 ns
+C1: pd tick 15000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 15.436 cyc 3000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 15.438 isr: entry 2200..2735 start 2215..2650 isr 75140..79860 exec 41270..45480 ns per -435..320 ns load 7.95 % (n 1000) | late 0 early 0 checks 0 bg 1397300
+CM 15.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 15.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 3001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4475 ns
+C1: pd tick 16000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 16.436 cyc 4000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 16.438 isr: entry 2200..2715 start 2235..2650 isr 75290..79975 exec 41270..45480 ns per -350..275 ns load 7.96 % (n 1000) | late 0 early 0 checks 0 bg 1862643
+CM 16.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 16.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 4001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4585 ns
+C1: pd tick 17000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 17.436 cyc 5000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 17.438 isr: entry 2200..2715 start 2225..2600 isr 75315..79970 exec 41270..45480 ns per -335..280 ns load 7.96 % (n 1000) | late 0 early 0 checks 0 bg 2327980
+CM 17.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 17.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 5001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4585 ns
+C1: pd tick 18000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 18.436 cyc 6000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 18.438 isr: entry 2200..2735 start 2240..2610 isr 75315..79970 exec 41270..45480 ns per -305..265 ns load 7.96 % (n 1000) | late 0 early 0 checks 0 bg 2793317
+CM 18.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 18.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 6001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4585 ns
+C1: pd tick 19000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..980 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 19.436 cyc 7000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 19.438 isr: entry 2200..2705 start 2225..2650 isr 75755..80090 exec 41270..45480 ns per -375..345 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 3258625
+CM 19.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 19.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 7001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 20000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 20.436 cyc 8000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 20.438 isr: entry 2200..2735 start 2215..2650 isr 75810..80130 exec 41270..45480 ns per -375..310 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 3723927
+CM 20.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 20.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 8001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 21000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 21.437 cyc 9000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 21.438 isr: entry 2200..2730 start 2215..2650 isr 75460..80080 exec 41270..45480 ns per -375..310 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 4189229
+CM 21.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 21.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 9001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 22000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 22.437 cyc 10000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 22.438 isr: entry 2200..2705 start 2225..2650 isr 75430..80080 exec 41270..45480 ns per -350..320 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 4654530
+CM 22.438 isr hist start (ns): <3000:10001
+CM 22.438 isr hist entry (ns): <3000:10001
+CM 22.438 isr hist isr (us): 75:97 76:2 77:1 78:660 79:7558 80:1683
+CM 22.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 22.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 10001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 23000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 23.437 cyc 11000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 23.438 isr: entry 2200..2705 start 2225..2650 isr 75430..80080 exec 41270..45480 ns per -375..355 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 5119737
+CM 23.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 23.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 11001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 24000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 24.437 cyc 12000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..360 ns
+CM 24.438 isr: entry 2200..2735 start 2215..2650 isr 75840..80080 exec 41270..45480 ns per -375..310 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 5585039
+CM 24.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 24.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 12001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4700 ns
+C1: pd tick 25000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1025 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 25.437 cyc 13000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 25.438 isr: entry 2200..2745 start 2225..2650 isr 75555..80200 exec 41270..45480 ns per -375..405 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 6050322
+CM 25.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 25.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 13001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 26000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 26.437 cyc 14000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 26.438 isr: entry 2200..2745 start 2225..2650 isr 75540..80190 exec 41270..45480 ns per -355..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 6515602
+CM 26.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 26.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 14001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 27000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 27.437 cyc 15000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 27.438 isr: entry 2200..2745 start 2225..2650 isr 75535..80190 exec 41270..45480 ns per -355..405 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 6980880
+CM 27.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 27.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 15001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 28000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 28.437 cyc 16000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 28.438 isr: entry 2200..2745 start 2215..2650 isr 75915..80190 exec 41270..45480 ns per -335..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 7446163
+CM 28.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 28.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 16001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 29000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 29.437 cyc 17000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 29.438 isr: entry 2200..2745 start 2215..2650 isr 75905..80195 exec 41270..45480 ns per -335..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 7911484
+CM 29.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 29.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 17001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 30000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 30.437 cyc 18000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..405 ns
+CM 30.438 isr: entry 2200..2745 start 2215..2650 isr 75920..80190 exec 41270..45480 ns per -355..395 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 8376847
+CM 30.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 30.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 18001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 31000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 31.437 cyc 19000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 31.438 isr: entry 2200..2745 start 2215..2650 isr 75975..80190 exec 41270..45480 ns per -355..425 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 8842262
+CM 31.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 31.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 19001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 32000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 32.437 cyc 20000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 32.438 isr: entry 2200..2745 start 2215..2650 isr 75920..80190 exec 41270..45480 ns per -335..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 9307729
+CM 32.438 isr hist start (ns): <3000:20001
+CM 32.438 isr hist entry (ns): <3000:20001
+CM 32.438 isr hist isr (us): 75:172 76:27 77:1 78:660 79:13611 80:5530
+CM 32.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 32.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 20001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 33000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 33.437 cyc 21000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 33.438 isr: entry 2200..2745 start 2215..2650 isr 75915..80190 exec 41270..45480 ns per -335..425 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 9773148
+CM 33.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 33.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 21001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 34000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1025 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 34.437 cyc 22000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 34.438 isr: entry 2200..2745 start 2215..2650 isr 75920..80190 exec 41270..45480 ns per -355..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 10238702
+CM 34.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 34.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 22001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 35000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 35.437 cyc 23000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 35.438 isr: entry 2200..2745 start 2215..2650 isr 75920..80190 exec 41270..45480 ns per -290..405 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 10704274
+CM 35.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 35.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 23001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 36000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 36.437 cyc 24000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 36.438 isr: entry 2200..2745 start 2215..2650 isr 75975..80240 exec 41270..45480 ns per -335..390 ns load 7.97 % (n 1000) | late 0 early 0 checks 0 bg 11169592
+CM 36.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 36.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 24001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4810 ns
+C1: pd tick 37000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 37.437 cyc 25000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 37.438 isr: entry 2200..2745 start 2215..2650 isr 75915..80305 exec 41270..45480 ns per -355..405 ns load 7.98 % (n 1000) | late 0 early 0 checks 0 bg 11634898
+CM 37.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 37.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 25001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 38000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 38.437 cyc 26000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 38.438 isr: entry 2200..2730 start 2225..2650 isr 76030..80305 exec 41270..45480 ns per -355..340 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 12100208
+CM 38.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 38.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 26001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 39000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 39.437 cyc 27000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 39.438 isr: entry 2200..2735 start 2215..2650 isr 76075..80305 exec 41270..45480 ns per -385..355 ns load 7.98 % (n 1000) | late 0 early 0 checks 0 bg 12565572
+CM 39.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 39.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 27001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 40000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 40.437 cyc 28000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 40.438 isr: entry 2200..2730 start 2225..2650 isr 76030..80305 exec 41270..45480 ns per -385..340 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 13030986
+CM 40.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 40.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 28001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 41000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 41.437 cyc 29000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 41.438 isr: entry 2200..2730 start 2215..2650 isr 76075..80305 exec 41270..45480 ns per -385..355 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 13496452
+CM 41.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 41.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 29001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 42000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1025 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 42.437 cyc 30000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 42.438 isr: entry 2200..2730 start 2225..2650 isr 76030..80305 exec 41270..45480 ns per -385..345 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 13961930
+CM 42.438 isr hist start (ns): <3000:30001
+CM 42.438 isr hist entry (ns): <3000:30001
+CM 42.438 isr hist isr (us): 75:207 76:92 77:1 78:660 79:19584 80:9457
+CM 42.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 42.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 30001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 43000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1025 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 43.437 cyc 31000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 43.438 isr: entry 2200..5160 start 2235..2650 isr 73435..80305 exec 41270..45480 ns per -360..355 ns load 7.98 % (n 1000) | late 0 early 0 checks 0 bg 14427051
+CM 43.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 43.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 31001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 44000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 44.437 cyc 32000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 44.438 isr: entry 2200..2730 start 2225..2650 isr 76580..80305 exec 41825..45480 ns per -385..345 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 14892261
+CM 44.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 44.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 32001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 45000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 45.437 cyc 33000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 45.438 isr: entry 2200..2730 start 2225..2650 isr 76635..80305 exec 41820..45480 ns per -360..355 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 15357471
+CM 45.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 45.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 33001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 46000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
+CM 46.437 cyc 34000 wkc 3/3 err 0 noframe 0 overrun 0 lat 2215..2650 ns exec 41270..45480 ns per -435..425 ns
+CM 46.438 isr: entry 2200..2730 start 2225..2650 isr 76570..80305 exec 41820..45480 ns per -385..345 ns load 7.99 % (n 1000) | late 0 early 0 checks 0 bg 15822681
+CM 46.438 echo s2: ok 0 stale 0 mism 0 skip 0 warm 0 notop 0 | cnt +0 =0 stall 0 jump 0 run 0 | lag -
+CM 46.438 pd: owner cpu1 (chg 1 lost 0) c1 attached | out new 1000 reuse 0 skip 0 torn 0 | age 967/967/967 us (cpu1 write -> send) | in pub 34001 c1 behind max 1 notify-busy 0 | lay-mism 0 | cost 7825/4920 ns
+C1: pd tick 47000 slave 2 | in new 1000 same 0 miss 0 busy 0 inval 0 c1-frames 1000 | pub->read 975..979 send->read 1025..1026 us exec 11 us | frame lag 2:1000
+C1: pd echo s2 ok 1000 stale 0 mism 0 warm 0 foreign 0 notop 0 | lag 3:1000 | cnt +1000 =0 jump 0 run 0
