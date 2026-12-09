@@ -1392,7 +1392,7 @@ hw/run3 的回显是 `esc_cpu1_poll()` 在 CPU1 的 ~1 ms 主循环里做的，�
 | s7 同上，同步触发 + CPU1 暂停 300 个 tick | frame lag 1；pub->read 4..5 µs，send->read 50..55 µs；暂停时 CM 在 10 ms 超时后收回输出（age 最大 10 938 µs），自己的回显检查恢复（ok 289，mism 0）；CPU1 看到 foreign 1，之后重新拥有输出（chg 3 lost 1，torn 0） |
 | s8 `ecat_cpu1_esc_irq` + `ecat_cm_slaveinfo`（留在板子上） | SM 模式，18 090 次中断回显，rescue 0，掩码切换 0 |
 
-没做：J2 测试点的示波器测量（§16.4）、`APP_ISR_SPIN_US=0` 对比、SDO/CoE（两个从站没有邮箱）、新回显的 Zynq 主站复测。待办：用示波器核对 ~2.2 µs 的 lat 偏移；Zynq 复测。s2 烧的 CPU1 镜像是 `ecat_cpu1_esc_irq` 的一个早期构建（sha256 `a7efbb62…`），和 `SHA256SUMS.txt` 里的不是同一个文件，见 `hw/run4/RESULTS.md`。两者只差 `s_sync0_idle_ms` 的启动初值（最终代码是 0xFFFF；早期构建没有初值，启动时多切换两次掩码，所以 s2 第一条统计行是 `live 0 mchg 2`，之后 `mchg 3`）；最终代码的 SYNC0 模式在 s5 里跑过（`mchg 1`），SM 模式在 s4、s8 里跑过。
+没做：J2 测试点的示波器测量（§16.4）、`APP_ISR_SPIN_US=0` 对比、SDO/CoE（两个从站没有邮箱）。待办：用示波器核对 ~2.2 µs 的 lat 偏移。（新回显的 Zynq 主站复测已在评审修复之后做了，见 §18.4。）s2 烧的 CPU1 镜像是 `ecat_cpu1_esc_irq` 的一个早期构建（sha256 `a7efbb62…`），和 `SHA256SUMS.txt` 里的不是同一个文件，见 `hw/run4/RESULTS.md`。两者只差 `s_sync0_idle_ms` 的启动初值（最终代码是 0xFFFF；早期构建没有初值，启动时多切换两次掩码，所以 s2 第一条统计行是 `live 0 mchg 2`，之后 `mchg 3`）；最终代码的 SYNC0 模式在 s5 里跑过（`mchg 1`），SM 模式在 s4、s8 里跑过。
 
 ### 18.4 评审修复（F1–F5）与 run5 上板
 
@@ -1412,4 +1412,6 @@ run4 之后评审了中断驱动回显（`cpu1_esc/esc_cpu1.c`、`esc_cpu1.h`、
 | t2 `ecat_cm_isr`（定时器中断周期，无 DC）→ SM0 事件模式 | 每个周期计数器 +1、echo lag 1；CPU1 `resc 0 free 116`，pdi 等于 irq |
 | t3 t2 的延续，然后交还 | 延续到 cyc 152 000，resc 0，pdi 等于 irq（150 262）；留在板子上的是修复后的 CPU1 + `ecat_cm_slaveinfo`（轮询，无回显检查）：WKC 3/3，err 0，resc 0（`t3_handback_listen.log`，到 cyc 113 000） |
 
-没测：F3 的场景（这个 CM 主站在进 OP 之前就开 SYNC0）、F2 的布局（测试 SII 的 SM 都是 4 字节）、另一个（Zynq）主站的复测（待做：1 ms 的 SYNC0 模式，它的帧相对 SYNC0 以约 8 ppm 漂移；只有帧在 SYNC0 前后几 µs 内经过从站时才预期回显滞后是 0 或 2）。完整内容见 `hw/run5/RESULTS.md`。
+没测：F3 的场景（这个 CM 主站在进 OP 之前就开 SYNC0）、F2 的布局（测试 SII 的 SM 都是 4 字节）、帧正好落在 SYNC0 前后几 µs 内的情况。
+
+另一个主站（Zynq‑7015 PS 上的裸机 SOEM，1 ms，两站都开 SYNC0，帧相对 SYNC0 以约 8 ppm 漂移）用修复后的 CPU1（`bebcbdcd…`）复测了 10 000 个周期：计数器 9999 次全部 +1，回显滞后全部是 1，WKC 全是 3，丢帧 0，跑完后站 2 的 DC 差 0 ns；这次帧没有落到 SYNC0 附近，所以没有出现滞后 0 或 2（结果由 Zynq 会话转来，见 `hw/run5/RESULTS.md` t4）。完整内容见 `hw/run5/RESULTS.md`。

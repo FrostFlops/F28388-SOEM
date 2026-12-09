@@ -20,7 +20,9 @@ Measured on the chain described below (summary in `hw/run4/RESULTS.md` and, for 
 | Process-data echo, interrupt driven, earlier version (run4, before the review) | counter +1 and echo lag 1 in every cycle: 229 000 cycles in SYNC0 mode, 50 000 in SM-event mode (66 000 more in SYNC0 mode with a still earlier build); longest echo interrupt 6.6 us |
 | CPU1 <-> CM process-data interface | 0 torn reads; when CPU1 stalls, CM takes the outputs back after a 10 ms timeout and CPU1 takes them over again on resume |
 
-Not tested with the final echo code: the case where SYNC0 is switched on while the process data already cycles, an odd-sized SM0 layout, and a second master (a Zynq-based one) running SYNC0 mode at 1 ms. Not done at all: scope measurements of the cycle jitter (the constant ~2.2 us start offset in the interrupt cycle is attributed to a 64-bit time conversion, which is an inference), SDO/CoE (the test slaves have no mailbox), a comparison against another master with the new echo.
+A second master (bare-metal SOEM on a Zynq-7015, 1 ms cycle, SYNC0 on both slaves, frame drifting against SYNC0 by about 8 ppm) also ran 10 000 cycles against the final echo code: counter +1 and echo lag 1 in every cycle, WKC 3 in every cycle, 0 lost frames (`hw/run5/RESULTS.md`, t4; reported by that master, its log is not in this repository).
+
+Not tested with the final echo code: the case where SYNC0 is switched on while the process data already cycles, an odd-sized SM0 layout, and a frame passing the slave within a few us of SYNC0 (where an echo lag of 0 or 2 is expected). Not done at all: scope measurements of the cycle jitter (the constant ~2.2 us start offset in the interrupt cycle is attributed to a 64-bit time conversion, which is an inference) and SDO/CoE (the test slaves have no mailbox).
 
 ## Hardware setup
 
