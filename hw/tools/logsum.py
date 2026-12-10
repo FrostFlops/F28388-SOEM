@@ -77,6 +77,15 @@ def main():
         lock = sum(1 for l in dc if 'lock 1' in l)
         print('dc    %d windows, lock 1 in %d; DC error %d..%d ns; last: %s' % (
             len(dc), lock, min(e[0] for e in ev), max(e[1] for e in ev), dc[-1].split(' dc: ')[1][:120]))
+        # running totals: lock losses, and (since the lock hysteresis) samples above the
+        # lock threshold that did not drop the flag; logs from before it have no "band"
+        tot = [re.search(r'\(lost (\d+)\).*?jump (\d+)(?: band (\d+))?', l) for l in dc]
+        tot = [m for m in tot if m]
+        if tot:
+            band = '%s (+%s in these windows)' % (tot[-1].group(3), int(tot[-1].group(3)) - int(tot[0].group(3))) \
+                if tot[-1].group(3) is not None and tot[0].group(3) is not None else '-'
+            print('      lost %s (+%d in these windows), jump %s, band %s' % (
+                tot[-1].group(1), int(tot[-1].group(1)) - int(tot[0].group(1)), tot[-1].group(2), band))
     nodc = [l for l in sel if 'dc: no valid DC time' in l]
     if nodc:
         print('dc    %d windows without a valid DC time' % len(nodc))

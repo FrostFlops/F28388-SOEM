@@ -190,7 +190,8 @@ SOEM 镜像，按顺序：
 | 现象 | 说明 |
 |---|---|
 | `dc:` 行 `lock 0` 一直不变，`coarse` 或 `rej` 增长，`iterm` 停在 ±20000（`APP_DC_TOFF_MAX_NS`） | PI 不收敛（§9.3）。先看 `slow` / `jump` / `skip` 是否在增长（样本被过滤）；再看启动日志有没有 `32-bit DC - WARNING`（参考时钟只有 32 位） |
-| 轮询 `ecat_cm_master` 的 `lock` 偶尔掉（`lost K` 增长），误差仍在 -5 µs 附近 | 已知限制（§16），不是故障 |
+| `dc:` 行的 `band N` 增长，`lock 1` 不变（轮询 `ecat_cm_master` 常见，误差负尾部约 -5.0 µs） | 预期：锁定期间超过 5 µs 但没有超过 10 µs、也没有连续 10 个的样本被迟滞容忍（§9.3），不是故障 |
+| `dc:` 行的 `lost K` 增长 | 真的失锁：一个样本 \|误差\| > `APP_DC_UNLOCK_NS`（默认 10 µs），或连续 `APP_DC_UNLOCK_CYCLES`（默认 10）个样本 > `APP_DC_LOCK_NS`；看同一时刻有没有从站复位、拔线或参考时钟跳变 |
 | `echo s2:` 里 `stall` > 0 或 `stale` 增长 | CPU1 回显没在跑（CPU1 不是 `ecat_cpu1_esc*` 镜像，或停在断点上）（§9.2） |
 | `echo s2:` 里 `mism` > 0 | 回显值不是主站写的：从站可能在 WKC 完整的情况下离开了 OP（SM watchdog -> SAFE-OP+ERR），或丢帧后收下了同类型的旧应答（§15、§16）；看 `notop`、`cyc` 行的 err 和最后的 `summary:` |
 | CPU1 一直是 `no master layout yet` | CM 没进周期状态，或 CM 镜像不带过程数据接口（只有 `ecat_cm_pd`、`ecat_cm_isr`、`ecat_cm_isr_dc` 有） |
@@ -402,8 +403,9 @@ cyc N wkc 3/3 err E noframe 0 overrun 0 lat a..b ns exec c..d ns per e..f ns
 - 校正下一个周期的起点：`next += period + toff`，`toff = -err/APP_DC_KP_DIV(100) + iterm`，`iterm = 积分/APP_DC_KI_DIV(50000)`，`|toff| <= APP_DC_TOFF_MAX_NS`(20 µs)。稳态下 `iterm`（ns/周期）就是主站时钟和参考时钟的频率差：+1 ns/ms = 主站快 1 ppm。
 - 样本过滤：无帧（`EC_NOFRAME`，`dc_skipped`）；这一周期 send+receive 超过 `APP_DC_EXEC_MAX_US`（`dc_slow`；默认 max(周期/4, 100 µs)）；一致性门：相邻两个样本之间 DC 时间的增量必须和主站发送时刻的增量相差不超过 `APP_DC_JUMP_NS`（20 µs，`dc_jumps`），挡住“接收队列里已经在等的旧回帧”；周期起点迟到超过 `APP_DC_LATE_MAX_US`（20 µs，`dc_late`）。没有可用样本的周期里 PI 保持当前速率（§14.4）。
 - 大误差：|误差| > `APP_DC_COARSE_NS`(100 µs) 时只用 P（误差截到 +-100 µs，不积分）；连续 `APP_DC_COARSE_CYCLES`(20) 个这样的样本、且它们之间的离散 <= 50 µs，才一步把周期起点挪过去（`dc_coarse_steps`；离散太大不挪，`dc_coarse_rejected`）。正常只在启动时（初始相位随机）或参考时钟真的跳变后发生一次。
-- 锁定：|误差| <= `APP_DC_LOCK_NS`(5 µs) 连续 1000 个样本 -> `dc_locked = 1`。
-- 每秒一行：`dc: err min/avg/max ns (of n) toff a..b ns iterm N ns coarse C (rej R) lock L (lost K) skip S slow W jump J`；窗口值也在 `g_ecat.dc_sec_*`。
+- 锁定：|误差| <= `APP_DC_LOCK_NS`(5 µs) 连续 `APP_DC_LOCK_CYCLES`(1000) 个样本 -> `dc_locked = 1`。
+- 失锁（迟滞）：锁定之后，一个样本 |误差| > `APP_DC_UNLOCK_NS`（默认 2 x `APP_DC_LOCK_NS` = 10 µs），或连续 `APP_DC_UNLOCK_CYCLES`(10) 个样本 > `APP_DC_LOCK_NS`，才清 `dc_locked`（计 `dc_lock_losses`）；其余超过 `APP_DC_LOCK_NS` 的样本保持锁定，计 `dc_lock_band`。PI 不用的周期（无帧、slow、jump、late，见 §14.4）不参与，也不打断连续计数。`APP_DC_UNLOCK_NS` 不能大于 `APP_DC_COARSE_NS`（编译时检查）。`ECAT_PD_IF_DC_LOCKED`（传给 CPU1）就是这个标志。启动时的 `dc: PI on` 行写出规则：`lock <= 5000 ns x 1000, unlock > 10000 ns or > 5000 ns x 10`。
+- 每秒一行：`dc: err min/avg/max ns (of n) toff a..b ns iterm N ns coarse C (rej R) lock L (lost K) skip S slow W jump J band B`（`band` = 锁定期间被迟滞容忍的样本累计数）；窗口值也在 `g_ecat.dc_sec_*`。
 - 0x092C（System Time Difference）：在周期循环的空闲时间里（轮询版离截止时刻 >= 400 µs，中断版在主循环里），每 `APP_DC_DIFF_MS`(10 ms) 用一次 FPRD 读一个非参考 DC 从站（轮流），超时 `APP_DC_DIFF_TIMEOUT_US`(300 µs)。符号按数据手册（sec. II 表 103）换成有符号数：> 0 = 本地系统时间副本超前于收到的系统时间。每个从站 `g_ecat.slave[n].dcdiff_*`；每秒一行 `dc diff sN: min/avg/max ns (of n) fail F`。
 - 每个周期的开销：一次 64 位取模、一次 64 位除法和几个比较，在接收之后做，不影响本周期的发送时刻。
 
@@ -855,7 +857,7 @@ CPU1 的回显在 125 µs 周期下：中断最长 1319 计数 = 6.6 µs，resc 
 
 **设计限制**
 
-- **轮询主站的 DC 锁定标志会掉**（未修复）：轮询主站（`ecat_cm_master`）的 DC PI 误差负尾部碰到锁定阈值 `APP_DC_LOCK_NS`（5000 ns，`ecat_app.h`），`dc_locked` 在 113 s 里掉了 5 次（CM 时间 20、23、66、88、90 s），与复位无关，之后在 1000 个好样本后重新锁定。PI 误差本身仍在 -5.0..+2.2 µs。这个标志也作为 `ECAT_PD_IF_DC_LOCKED`（`common/ecat_pd_ipc.h`）传给 CPU1。中断主站的负尾部是 -4.0..-4.3 µs，从没因负尾部掉过锁（最终代码在 3 次复位期间也一直锁定，§14.2）。开发代码的轮询运行在复位之外的窗口最小 -4.86 µs，也没有因负尾部掉锁；它的 2 次掉锁都在复位后的恢复窗口（PI 误差 -87.9 / -378.6 µs，§14.2）。给锁定标志加迟滞可以消除，没做。
+- **轮询主站的 DC 锁定标志（已加迟滞，2026-12-10）**：轮询主站（`ecat_cm_master`）的 DC PI 误差负尾部碰到锁定阈值 `APP_DC_LOCK_NS`（5000 ns）。没有迟滞时，`dc_locked` 在 113 s 里掉了 5 次（CM 时间 20、23、66、88、90 s），与复位无关，PI 误差本身仍在 -5.0..+2.2 µs；这个标志也作为 `ECAT_PD_IF_DC_LOCKED`（`common/ecat_pd_ipc.h`）传给 CPU1。现在锁定之后只有 |误差| > 10 µs 的样本或连续 10 个 > 5 µs 的样本才清标志（§9.3）。板上复测（同一条链，`ecat_cm_master` + `ecat_cpu1_esc`）：326 000 个周期，324 个窗口全部锁定，lost 0，8 个 5.0..5.07 µs 的样本被容忍（`band 8`）；带 2 次从站断电重启：113 个窗口全部锁定，lost 0，`band 5`，2 次都恢复。中断主站（`ecat_cm_isr_dc`）：152 个窗口全部锁定，lost 0，`band 0`（负尾部 -4.2 µs）。代价：误差在 5..10 µs 之间的短暂偏离（少于 10 个样本）不再反映在标志上；需要更严的判断时用 `-D APP_DC_UNLOCK_CYCLES=1`（等于原来的规则）。
 
 - 主站 DC PI 只支持 64 位 DC 的参考时钟（第一个 DC 从站，§9.3）。参考时钟是 32 位时每 4.29 s 回绕一次，代码不处理回绕，只在日志里警告；这时 PI 误差、`dc_locked` / `ECAT_PD_IF_DC_LOCKED` 不可信。两个测试从站都是 64 位 DC，32 位的情况没有测过。
 - 发送安全门是启发式的（文档开头的安全说明）。

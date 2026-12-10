@@ -581,7 +581,7 @@ static void echo_log(uint32_t k)
 /* ---------------------------------------------------------------------- */
 #if APP_DC
 static int s_dc_on;                 /* PI and 0x092C reads active         */
-static uint32_t s_coarse_run, s_lock_run;
+static uint32_t s_coarse_run, s_lock_run, s_unlock_run;
 static int32_t s_coarse_min, s_coarse_max;  /* errors of the current run */
 static int64_t s_prev_dct;          /* DC time and send time of the last   */
 static uint64_t s_prev_t0;          /* sample (consistency gate)           */
@@ -947,6 +947,7 @@ static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0, uint32_t lat_ns)
 
    if (aerr <= APP_DC_LOCK_NS)
    {
+      s_unlock_run = 0U;
       if (s_lock_run < APP_DC_LOCK_CYCLES)
       {
          s_lock_run++;
@@ -961,8 +962,23 @@ static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0, uint32_t lat_ns)
       s_lock_run = 0U;
       if (g_ecat.dc_locked != 0U)
       {
-         g_ecat.dc_locked = 0U;
-         g_ecat.dc_lock_losses++;
+         /* hysteresis: once locked, a sample just above the lock threshold
+          * (the polled loop's tail reaches -5.0 us) keeps the flag; a large
+          * error, or a run of samples above the threshold, drops it */
+         if (s_unlock_run < APP_DC_UNLOCK_CYCLES)
+         {
+            s_unlock_run++;
+         }
+         if ((aerr > APP_DC_UNLOCK_NS) || (s_unlock_run >= APP_DC_UNLOCK_CYCLES))
+         {
+            g_ecat.dc_locked = 0U;
+            g_ecat.dc_lock_losses++;
+            s_unlock_run = 0U;
+         }
+         else
+         {
+            g_ecat.dc_lock_band++;
+         }
       }
    }
    if (g_ecat.dc_locked != 0U)
@@ -1020,10 +1036,11 @@ static void dc_log_pi_on(void)
    int64_t d = ((((int64_t)g_ecat.ctrl.dc_offset_ns - (int64_t)APP_DC_SYNC0_SHIFT_NS) % p) + p) % p;
 
    app_log("dc: PI on, target phase %d ns (SYNC0 shift %d ns: frame %d ns after SYNC0), gains 1/%d 1/%d, "
-           "coarse > %d ns x %u, lock <= %d ns x %u",
+           "coarse > %d ns x %u, lock <= %d ns x %u, unlock > %d ns or > %d ns x %u",
            (int)g_ecat.ctrl.dc_offset_ns, (int)APP_DC_SYNC0_SHIFT_NS, (int)d, (int)APP_DC_KP_DIV,
            (int)APP_DC_KI_DIV, (int)APP_DC_COARSE_NS, (unsigned)APP_DC_COARSE_CYCLES, (int)APP_DC_LOCK_NS,
-           (unsigned)APP_DC_LOCK_CYCLES);
+           (unsigned)APP_DC_LOCK_CYCLES, (int)APP_DC_UNLOCK_NS, (int)APP_DC_LOCK_NS,
+           (unsigned)APP_DC_UNLOCK_CYCLES);
 }
 
 #if APP_DC_REINIT
@@ -1760,13 +1777,13 @@ static uint32_t log_one(uint32_t pend)
       if (g_ecat.dc_sec_n != 0U)
       {
          app_log("dc: err %d/%d/%d ns (min/avg/max of %u) toff %d..%d ns iterm %d ns coarse %u (rej %u) "
-                 "lock %u (lost %u) skip %u slow %u jump %u",
+                 "lock %u (lost %u) skip %u slow %u jump %u band %u",
                  (int)g_ecat.dc_sec_err_min, (int)g_ecat.dc_sec_err_avg, (int)g_ecat.dc_sec_err_max,
                  (unsigned)g_ecat.dc_sec_n, (int)g_ecat.dc_sec_toff_min, (int)g_ecat.dc_sec_toff_max,
                  (int)g_ecat.dc_iterm, (unsigned)g_ecat.dc_coarse_steps,
                  (unsigned)g_ecat.dc_coarse_rejected, (unsigned)g_ecat.dc_locked,
                  (unsigned)g_ecat.dc_lock_losses, (unsigned)g_ecat.dc_skipped,
-                 (unsigned)g_ecat.dc_slow, (unsigned)g_ecat.dc_jumps);
+                 (unsigned)g_ecat.dc_slow, (unsigned)g_ecat.dc_jumps, (unsigned)g_ecat.dc_lock_band);
       }
       else
       {
@@ -2802,6 +2819,7 @@ int ecat_app_run(const char *ifname)
    s_dc_on = 0;
    s_coarse_run = 0U;
    s_lock_run = 0U;
+   s_unlock_run = 0U;
    s_prev_ok = 0;
    s_integral = 0;
    s_diff_rr = 0U;

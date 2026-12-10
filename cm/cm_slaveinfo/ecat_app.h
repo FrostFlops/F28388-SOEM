@@ -220,6 +220,29 @@
 #ifndef APP_DC_LOCK_CYCLES
 #define APP_DC_LOCK_CYCLES  1000U  /* ... for this many cycles in a row       */
 #endif
+/* Hysteresis of the lock flag: once locked, a sample above APP_DC_LOCK_NS
+ * drops the flag only if it is above APP_DC_UNLOCK_NS, or if
+ * APP_DC_UNLOCK_CYCLES samples in a row are above APP_DC_LOCK_NS. Without
+ * it the polled loop, whose error tail reaches -5.0 us on the board, lost
+ * the flag 5 times in 113 s while the PI was in sync. APP_DC_UNLOCK_NS must
+ * not exceed APP_DC_COARSE_NS: above it the PI clamps the error and may
+ * step, so the flag has to be gone by then (an override of APP_DC_LOCK_NS
+ * above APP_DC_COARSE_NS / 2 needs APP_DC_UNLOCK_NS as well). */
+#ifndef APP_DC_UNLOCK_NS
+#define APP_DC_UNLOCK_NS    (2 * (APP_DC_LOCK_NS))
+#endif
+#ifndef APP_DC_UNLOCK_CYCLES
+#define APP_DC_UNLOCK_CYCLES 10U
+#endif
+#if APP_DC && ((APP_DC_UNLOCK_NS) < (APP_DC_LOCK_NS))
+#error "APP_DC_UNLOCK_NS must be >= APP_DC_LOCK_NS"
+#endif
+#if APP_DC && ((APP_DC_UNLOCK_NS) > (APP_DC_COARSE_NS))
+#error "APP_DC_UNLOCK_NS must be <= APP_DC_COARSE_NS"
+#endif
+#if APP_DC && ((APP_DC_UNLOCK_CYCLES) < 1U)
+#error "APP_DC_UNLOCK_CYCLES must be >= 1"
+#endif
 #ifndef APP_DC_DIFF_MS
 #define APP_DC_DIFF_MS      10U    /* one 0x092C read per 10 ms (round robin) */
 #endif
@@ -463,8 +486,11 @@ typedef struct
                                     like the send time (APP_DC_JUMP_NS)    */
    uint32_t dc_coarse_steps;     /* one-step realignments                  */
    uint32_t dc_coarse_rejected;  /* large but scattered errors: no step    */
-   uint32_t dc_locked;           /* 1: |error| <= APP_DC_LOCK_NS long enough */
+   uint32_t dc_locked;           /* 1: |error| <= APP_DC_LOCK_NS long enough;
+                                    dropped per APP_DC_UNLOCK_NS/_CYCLES   */
    uint32_t dc_lock_losses;
+   uint32_t dc_lock_band;        /* samples above APP_DC_LOCK_NS while
+                                    locked that did not drop the flag      */
    int32_t  dc_err_last;         /* phase error (ns); > 0: frame late      */
    int32_t  dc_err_min, dc_err_max;   /* while locked                      */
    int32_t  dc_toff_last;        /* correction of the last cycle start (ns) */
