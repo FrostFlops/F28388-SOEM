@@ -8,7 +8,7 @@
  * Copy of C2000Ware 26.02.00.00
  *   device_support/f2838x/common/cmd/2838x_FLASH_lnk_shared_cm.cmd
  * (the file this target linked before, chosen over 2838x_FLASH_lnk_cm.cmd
- * for the reason in cm/README.md section 3.3) with ONE change:
+ * for the reason in cm/README.md section 4.1) with ONE change:
  *
  *   .vftable is placed in C0RAM instead of CMBANK0_SECTOR0.
  *
@@ -16,7 +16,7 @@
  * builds, cm.c:89) is initialised, non-const data. With --rom_model the
  * linker emits it as a cinit copy record whose run address was in flash, so
  * the table itself was never programmed (map: .vftable UNINITIALIZED at
- * 0x00200400, cm/README.md section 7). Any fault -- e.g. the "bkpt #0" of
+ * 0x00200400, cm/README.md section 4.3). Any fault -- e.g. the "bkpt #0" of
  * driverlib's __error__() for a failed ASSERT in these DEBUG builds, which
  * escalates to HardFault without a debugger -- then vectored to erased
  * flash (lock-up) instead of faultISR. In C0RAM the same cinit record

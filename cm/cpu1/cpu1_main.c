@@ -45,7 +45,7 @@
  * J2-3), for the oscilloscope test points of the cyclic-interrupt master
  * (CM images ecat_cm_isr*), and sets ECAT_C1F_SCOPE_TO_CM.
  *
- * Status: run on hardware (hw/run1, hw/run3, hw/run4 RESULTS.md).
+ * Status: run on hardware.
  */
 #include "driverlib.h"
 #include "device.h"
@@ -73,6 +73,12 @@
 #endif
 #ifndef ECAT_CPU1_SCOPE_PINS
 #define ECAT_CPU1_SCOPE_PINS     0
+#endif
+/* Test only: every N s (first after N s) emulate a power cycle of the
+ * 28388's own ESC (slave 2 on the test chain) with esc_cpu1_test_reset(),
+ * to exercise the master's slave-loss recovery.  0 = off. */
+#ifndef ECAT_CPU1_ESC_RESET_TEST_S
+#define ECAT_CPU1_ESC_RESET_TEST_S 0U
 #endif
 #if ECAT_CPU1_SCOPE_PINS && ((ECAT_SCOPE_PIN_CYCLE != 27U) || (ECAT_SCOPE_PIN_ISR != 9U))
 #error "ECAT_SCOPE_PIN_*: update the GPIO_xx_GPIOxx pin configurations below"
@@ -136,6 +142,9 @@ void main(void)
     uint16_t cm_running;
 #if ECAT_CPU1_WITH_ESC && ESC_CPU1_ECHO && !ECAT_CPU1_WITH_PD
     uint16_t esc_log_ticks = 0U;
+#endif
+#if ECAT_CPU1_WITH_ESC && (ECAT_CPU1_ESC_RESET_TEST_S > 0U)
+    uint32_t esc_rst_half = 0UL;
 #endif
 
     Device_init();             /* includes Device_initGPIO() (device.c:171) */
@@ -260,6 +269,17 @@ void main(void)
             ms = 0U;
             GPIO_togglePin(DEVICE_GPIO_PIN_LED1);
             ecat_cpu1_heartbeat();
+#if ECAT_CPU1_WITH_ESC && (ECAT_CPU1_ESC_RESET_TEST_S > 0U)
+            if((++esc_rst_half >= (2UL * ECAT_CPU1_ESC_RESET_TEST_S)) &&
+               (0U != ecat_cpu1_log_at_line_start()))
+            {
+                esc_rst_half = 0UL;
+                g_cpu1_esc_flags = esc_cpu1_test_reset(ECAT_ESC_PDI_EMULATION);
+                ecat_cpu1_puts("C1: TEST ESC reset, flags=0x");
+                ecat_cpu1_puthex(g_cpu1_esc_flags, 4U);
+                ecat_cpu1_puts("\n");
+            }
+#endif
 #if ECAT_CPU1_WITH_ESC && ESC_CPU1_ECHO && !ECAT_CPU1_WITH_PD
             /* echo statistics every 10 s, only between two CM log lines */
             if((++esc_log_ticks >= 20U) && (g_esc.trig != ESC_CPU1_TRIG_POLL) &&

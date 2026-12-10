@@ -32,7 +32,7 @@
  * EtherCAT frames). The TX safety checks of the probe and of the SOEM glue
  * rely on that count. nic_recv() still delivers only rx_ethertype.
  *
- * Status: run on hardware (hw/run1, hw/run3, hw/run4 RESULTS.md; cm/README.md).
+ * Status: run on hardware (cm/README.md).
  */
 #ifndef NIC_CM_H
 #define NIC_CM_H

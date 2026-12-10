@@ -1,7 +1,6 @@
 BSD-3-Clause license of Texas Instruments C2000Ware (device_support, driverlib).
 Applies to the parts of this repository derived from C2000Ware:
 cm/link/cm_probe_flash.cmd, cm/link/cm_soem_flash.cmd,
-research/02_soem_probe/link/probe_cm.cmd, research/02_soem_probe/link/probe_cm3.cmd,
 and the GPIO pin list in cm/cpu1_esc/esc_cpu1.c (from ethercat_slave_cpu1_hal.c).
 Text copied from the C2000Ware 26.02.00.00 source headers.
 

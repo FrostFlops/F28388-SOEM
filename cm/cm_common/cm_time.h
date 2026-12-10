@@ -3,7 +3,7 @@
  *
  * The 64-bit IPC counter (IPC_getCounter(), driverlib_cm/ipc.h:708-722) is
  * shared by CPU1 and the CM and runs at SYSCLK (200 MHz with the C2000Ware
- * 26.02 25 MHz defaults; E:/C2000/README.md: "c2k clock" measured SYSCLK
+ * 26.02 25 MHz defaults; SYSCLK was measured on the board
  * with this counter). It needs no initialisation, never wraps in practice
  * and gives CPU1 and CM log timestamps on one time axis.
  */

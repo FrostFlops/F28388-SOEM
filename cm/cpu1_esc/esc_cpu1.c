@@ -469,6 +469,23 @@ uint16_t esc_cpu1_start_irq(void)
 }
 #endif
 
+uint16_t esc_cpu1_test_reset(uint16_t pdi_emulation)
+{
+    uint16_t flags;
+
+#if ESC_CPU1_ECHO && (ESC_CPU1_ECHO_TRIG != ESC_CPU1_TRIG_POLL)
+    Interrupt_disable(INT_ECAT);
+#if ESC_CPU1_ECHO_TRIG == ESC_CPU1_TRIG_SYNC0
+    Interrupt_disable(INT_ECATSYNC0);
+#endif
+    g_esc.sync0_live = 0U;
+#endif
+    flags = esc_cpu1_init(pdi_emulation);
+    (void)esc_cpu1_start_irq();
+    g_esc.test_resets++;
+    return(flags);
+}
+
 void esc_cpu1_poll(void)
 {
     uint16_t al = esc_cpu1_read16(0x0130U);

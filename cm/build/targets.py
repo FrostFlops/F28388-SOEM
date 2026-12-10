@@ -1,8 +1,8 @@
-"""Build definitions for E:/C2000/ecat_master/cm, read by build.py.
+"""Build definitions for <repo>/cm, read by build.py.
 
 Placeholders expanded in every path / argument:
-  {CM}          E:/C2000/ecat_master/cm            (this tree)
-  {ECAT}        E:/C2000/ecat_master
+  {CM}          <repo>/cm                          (this tree)
+  {ECAT}        <repo>
   {SOEM}        {ECAT}/third_party/SOEM            (pristine upstream checkout)
   {C2000WARE}   C2000Ware root   (env C2000WARE_ROOT, default C:/ti/C2000Ware_26_02_00_00)
   {CGT_ARM}     TI Arm CGT       (env CGT_ARM,  default C:/ti/ti-cgt-arm_20.2.7.LTS)
@@ -279,48 +279,6 @@ TARGETS = {
         'symbol_checks': {'ecat_c1_to_cm': 0x20080000, 'ecat_cm_log': 0x20082000},
         'symbol_ranges': {'CM_FLASH': {'vectorTableFlash': _C0RAM}},
     },
-
-    # ----------------------------------------------------------------------
-    # Demonstration / self-test of the features a SOEM port needs (not built
-    # by default): upstream SOEM compiled IN PLACE from the pristine
-    # third_party/SOEM checkout, port + shim headers from another folder in
-    # front of it, and ec_options.h generated at build time from upstream's
-    # ec_options.h.in. The port files here are the compile-only research
-    # probe (research/03_upstream_split_probe); the real port will live in
-    # cm/soem_port/ and become a group of an 'image' target.
-    # ----------------------------------------------------------------------
-    'soem_layout_check': {
-        'title': 'compile-only check: upstream SOEM in place + separate port + '
-                 'generated ec_options.h',
-        'profile': 'cm',
-        'configs': ['CM_FLASH'],
-        'kind': 'objects',
-        'default': False,
-        'groups': [
-            {'name': 'soem_upstream', 'root': '{SOEM}', 'third_party': True,
-             'files': ['src/*.c', 'oshw/rtk/nicdrv.c'],
-             'cflags': ['--c11']},
-            {'name': 'soem_port', 'root': '{ECAT}/research/03_upstream_split_probe',
-             'files': ['port/*.c'], 'cflags': ['--c11']},
-        ],
-        # port + shims first, then upstream SOEM's own include dirs
-        'includes': ['{ECAT}/research/03_upstream_split_probe/shim',
-                     '{ECAT}/research/03_upstream_split_probe/port',
-                     '{SOEM}/include', '{SOEM}/osal', '{SOEM}/oshw/rtk'],
-        'defines': [],
-        'gen': [
-            {'name': 'ec_options',
-             'cmd': ['{PYTHON}', '-I',
-                     '{ECAT}/research/03_upstream_split_probe/tools/gen_ec_options.py',
-                     '{SOEM}/include/soem/ec_options.h.in', '{GEN}/soem/ec_options.h',
-                     'EC_MAXSLAVE=9', 'EC_MAXBUF=4', 'EC_MBXPOOLSIZE=4', 'EC_MAXGROUP=1',
-                     'EC_MAXIOSEGMENTS=4', 'EC_MAXELIST=16', 'EC_MAXEEPDO=0x40',
-                     'EC_PRIMARY_MAC=02:00:00:00:28:38'],
-             'inputs': ['{ECAT}/research/03_upstream_split_probe/tools/gen_ec_options.py',
-                        '{SOEM}/include/soem/ec_options.h.in'],
-             'outputs': ['soem/ec_options.h']},
-        ],
-    },
 }
 
 
@@ -388,10 +346,10 @@ def _soem_compile_definitions():
 _SOEM_DEFS = _soem_compile_definitions()
 # armcl defaults to C89; SOEM v2 needs C99/C11 (ec_main.c for-loop
 # declarations, anonymous unions, _Static_assert). Relaxed mode (default):
-# --strict_ansi rejects constructs SOEM uses (research/02_soem.md section 5).
+# --strict_ansi rejects constructs SOEM uses.
 _SOEM_CFLAGS = ['--c11']
-# Two known, harmless diagnostics INSIDE upstream files (research/02_soem.md
-# section 5; listed in cm/soem_port/UPSTREAM.md): #190 enumerated type mixed
+# Two known, harmless diagnostics INSIDE upstream files (listed in
+# cm/soem_port/UPSTREAM.md): #190 enumerated type mixed
 # with another type (ec_base.c:81,134 pass uint8 as ec_cmdtype), #515 void *
 # assigned to a function pointer (ec_eoe.c:55, ec_foe.c:63). Suppressed for
 # the upstream group only, so any NEW kind of warning still shows.
@@ -467,7 +425,7 @@ TARGETS['ecat_cm_slaveinfo_only'] = _soem_image(
     'CM SOEM master, slaveinfo only (no OP, no cyclic loop)', ['CM_SLAVEINFO_ONLY=1'])
 # Same application with the options that change the frame sequence / cycle
 # timing switched on (cm_slaveinfo/ecat_app.h): identity check refuses OP on
-# a mismatch (default table = the hw/run3 chain), process-data echo check on
+# a mismatch (default table = the two-slave test chain), process-data echo check on
 # slaves named C2K_ESC_TEST*, DC (static drift compensation, SYNC0, master
 # PI to the reference clock, 0x092C statistics). ecat_cm_slaveinfo stays
 # the hardware-proven polled image.
@@ -485,7 +443,7 @@ TARGETS['ecat_cm_master'] = _soem_image(
 TARGETS['ecat_cm_pd'] = _soem_image(
     'CM SOEM master + CPU1 process-data interface (MSGRAM, triple-buffered '
     'images, per-slave layout)', ['APP_ECHO_CHECK=1'], pd=True)
-# Phase B (research/02 section 7.3): the same master with the process-data
+# Phase B: the same master with the process-data
 # exchange in a timer interrupt (APP_ISR=1, cm_slaveinfo/ecat_isr_cm.c),
 # BASEPRI mutexes in the port, scope test points (with CPU1
 # ecat_cpu1_esc_scope), cycle-start lateness / interrupt duration histograms

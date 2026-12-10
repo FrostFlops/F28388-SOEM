@@ -425,8 +425,8 @@ static void echo_restart(void)
 /* A cycle the check skips because a slave is not confirmed in OP (the state
  * check found one that was not, grp->docheckstate): in SAFE-OP the output
  * SyncManager is open, so the WKC is complete, but the slave application
- * does not apply the outputs (esc_sim echoes its safe value 0,
- * lubancat/README_soem_sim.md 4.2 / 4.3). Not a mismatch; the check
+ * does not apply the outputs (a simulated slave echoes its safe
+ * value 0). Not a mismatch; the check
  * restarts with the warm-up once all slaves are confirmed in OP. */
 static void echo_not_op(void)
 {
@@ -620,8 +620,8 @@ static void dw_reset(int i)
 }
 
 /* 0x092C: bits 30:0 = |difference|, bit 31 = 1: local copy of the system
- * time >= received system time (ESC datasheet sec. II, table 103,
- * research/esc_datasheet/sec2.txt:4229-4245). Returned signed: > 0 = local
+ * time >= received system time (ESC datasheet sec. II, table 103).
+ * Returned signed: > 0 = local
  * copy ahead. */
 static int32_t dc_diff_signed(uint32_t raw)
 {
@@ -653,7 +653,7 @@ static int dc_is_diff_slave(int i)
 
 /* After ecx_configdc() (propagation delays, offsets) and before SAFE-OP:
  * the rest of the initialisation sequence of ESC datasheet sec. I 9.1.3.6
- * (research/esc_datasheet/sec1.txt:4640-4668), then SYNC0. */
+ * (Beckhoff ESC datasheet section I), then SYNC0. */
 static void dc_setup(void)
 {
    int i;
@@ -698,7 +698,7 @@ static void dc_setup(void)
    }
 
    /* step 8: reset the time control loop filters by writing the speed
-    * counter start (0x0930) with its current value (sec1.txt:4485-4488) */
+    * counter start (0x0930) with its current value (ESC datasheet sec. I) */
    for (i = 1; i <= s_ctx.slavecount; i++)
    {
       uint16 sc = 0U;
@@ -713,7 +713,7 @@ static void dc_setup(void)
    }
 
    /* step 9: static drift compensation, many separate FRMW of the reference
-    * clock's system time (sec1.txt:4519-4523, 4663-4665). Not in the SOEM
+    * clock's system time (ESC datasheet sec. I 9.1.3.6). Not in the SOEM
     * v2.0.1 samples; the cyclic frames do the dynamic part (one FRMW per
     * process-data frame, src/ec_main.c:2664-2670). */
    app_log("DC: %u DC slave(s), reference clock slave %u (0x%04x); static drift compensation: "
@@ -793,7 +793,23 @@ static void dc_setup(void)
 /* PI controller after samples/ec_sample/ec_sample.c:45-57 (ec_sync()), with
  * integer gains, limits and a one-step realignment for large errors.
  * Returns the correction for the next cycle start (ns). */
-static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0)
+/* the learned rate: master-to-reference drift per cycle (integral term) */
+static int64_t dc_rate(void)
+{
+   int64_t h = (int64_t)g_ecat.dc_iterm;
+
+   if (h > APP_DC_TOFF_MAX_NS) h = APP_DC_TOFF_MAX_NS;
+   if (h < -APP_DC_TOFF_MAX_NS) h = -APP_DC_TOFF_MAX_NS;
+   return h;
+}
+
+static int64_t dc_hold(void)
+{
+   g_ecat.dc_held++;
+   return dc_rate();
+}
+
+static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0, uint32_t lat_ns)
 {
    int64_t period = (int64_t)s_period;
    int64_t e64, toff, lim, d;
@@ -801,10 +817,18 @@ static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0)
    int32_t err, aerr, t32;
    int coarse;
 
-   if ((wkc <= 0) || !s_ctx.grouplist[0].hasdc)
+   /* A cycle without a usable sample keeps the learned rate: it returns
+    * the integral term (the drift per cycle between the master clock and
+    * the reference), not 0.  Returning 0 let the cycle grid run at the bare
+    * master rate while samples were missing: after ~1.8 s of WKC 0 (slave 2
+    * power-cycled, on the board) the phase error was ~13.5 us.  Only "no frame"
+    * is skipped here: a frame with WKC 0 (the LRW found no participant)
+    * still carries a fresh DC time from the FRMW; a stale one fails the
+    * consistency gate below. */
+   if ((wkc == EC_NOFRAME) || !s_ctx.grouplist[0].hasdc)
    {
       g_ecat.dc_skipped++;     /* no frame: ctx.DCtime is the old value */
-      return 0;
+      return dc_hold();
    }
    if (exec_ns > (APP_DC_EXEC_MAX_US * 1000U))
    {
@@ -812,7 +836,7 @@ static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0)
        * the reference clock (seen on the host: a frozen simulator answers
        * its backlog in one burst, all with the same DC time) */
       g_ecat.dc_slow++;
-      return 0;
+      return dc_hold();
    }
    /* consistency gate: from one sample to the next the DC time must advance
     * like the master's send time (difference = jitter + clock drift, ~us).
@@ -833,7 +857,15 @@ static int64_t dc_pi(int wkc, uint32_t exec_ns, uint64_t t0)
    {
       g_ecat.dc_jumps++;
       s_coarse_run = 0U;
-      return 0;
+      return dc_hold();
+   }
+   /* a cycle that started late (the polled loop after a blocking state
+    * check: up to several ms) measures its own lateness, not the phase of
+    * the cycle grid: keep the learned rate */
+   if (lat_ns > (APP_DC_LATE_MAX_US * 1000U))
+   {
+      g_ecat.dc_late++;
+      return dc_hold();
    }
    /* phase of the reference clock when the frame passed it, relative to
     * the target dc_offset_ns, wrapped to [-period/2, period/2] */
@@ -994,44 +1026,289 @@ static void dc_log_pi_on(void)
            (unsigned)APP_DC_LOCK_CYCLES);
 }
 
-/* After check_state() reconfigured DC slave i (ecx_reconfig_slave /
- * ecx_recover_slave): SOEM restores SyncManagers, FMMUs and the station
- * address only (src/ec_config.c:1620-1674, 1683-1735), not the DC set-up
- * (0x0920 offset, 0x0928 delay, 0x0930, SYNC0 0x0980-0x09A7). A slave
- * that was power-cycled comes back with offset 0 and SYNC0 off. Not
- * restored here (a per-slave DC re-initialisation in OP is not
- * implemented): read 0x0981 back so g_ecat.dc_sync0_mask and
- * slave[i].dcsync0 report the truth, and say so in the log. */
-static void dc_slave_recovered(int i)
+#if APP_DC_REINIT
+/* ---- DC set-up of a power-cycled slave (APP_DC_REINIT) ------------------
+ * SOEM's ecx_reconfig_slave() / ecx_recover_slave() restore SyncManagers,
+ * FMMUs and the station address (src/ec_config.c:1620-1674, 1683-1735), not
+ * the DC set-up (0x0920 offset, 0x0928 delay, 0x0930, SYNC0 0x0980-0x09A7).
+ * A power-cycled slave comes back with offset 0 and SYNC0 off.
+ * dc_po2so_hook() is registered as the slave's PO2SOconfig hook after
+ * start-up (dc_register_hooks), so ecx_reconfig_slave() calls it in PRE-OP,
+ * right before it requests SAFE-OP (src/ec_config.c:1718-1722): a
+ * DC-synchronous slave sees its SYNC0 set up before SAFE-OP, as at
+ * start-up.  It acts only when the slave was power-cycled (0x0920 reads 0;
+ * the offset written at start-up is the master time, never 0). */
+#define DC_RS_NONE  0U   /* hook not run, or DC set-up intact            */
+#define DC_RS_OK    1U   /* restored in PRE-OP by the hook               */
+#define DC_RS_FAIL  2U   /* restore failed: retried from check_state()   */
+#define DC_RS_REF   3U   /* the reference clock was power-cycled         */
+
+static uint8_t  s_dc_rs[EC_MAXSLAVE];       /* hook result, per slave     */
+static uint8_t  s_dc_retry[EC_MAXSLAVE];    /* restore pending (retry)    */
+static int64    s_dc_rs_off[EC_MAXSLAVE];   /* offset written (ns)        */
+static uint32_t s_dc_rs_frames[EC_MAXSLAVE];/* FRMW of its burst          */
+static int32_t  s_dc_rs_diff[EC_MAXSLAVE];  /* 0x092C after the burst     */
+static uint8_t  s_dc_rs_diffok[EC_MAXSLAVE];
+#if APP_DC_REINIT_FRAMES > 0U
+static int      s_dc_burst_used;            /* one burst per check pass   */
+#endif
+
+static int dc_sync0_wanted(int i)
+{
+   return (i < 32) && ((APP_DC_SYNC0_MASK & (1UL << i)) != 0U);   /* as dc_setup() */
+}
+
+/* Same rule as SOEM's ecx_configdc() (src/ec_dc.c:266-290): latch the local
+ * receive time of one frame in every slave (BWR 0x0900), then set the
+ * slave's system time offset (0x0920) so that its system time agrees with
+ * the reference clock's for that frame.  The frame passes slave i pdelay
+ * ns after the reference (pdelay from the first ecx_configdc, topology
+ * unchanged), so  offset_i = (rt_ref + offset_ref) + pdelay_i - rt_i  with
+ * rt = 0x0918 (local time of the latched frame).  This is the zero of the
+ * ESC's loop equation (ESC datasheet sec. I 9.1.3.6).
+ * Then delay 0x0928 = pdelay_i, a reset of the time control loop filter
+ * (0x0930), static drift compensation (separate FRMW 0x0910, at most one
+ * burst per check pass: the FRMW reaches every slave) and SYNC0 again on
+ * the start-up grid, for slaves in APP_DC_SYNC0_MASK only. */
+static int dc_slave_reinit(int i, int64 *off_out, uint32_t *frames_out)
+{
+   ec_slavet *s = &s_ctx.slavelist[i];
+   uint16 ref = s_ctx.slavelist[0].DCnext;
+   uint16 refadr = s_ctx.slavelist[ref].configadr;
+   int32 z = 0, dly;
+   int64 rt_ref = 0, off_ref = 0, rt_i = 0, off;
+   uint16 sc = 0U;
+
+   *frames_out = 0U;
+   if (ecx_BWR(&s_ctx.port, 0, ECT_REG_DCTIME0, (uint16)sizeof(z), &z, EC_TIMEOUTRET) <= 0)
+   {
+      return 0;
+   }
+   if ((ecx_FPRD(&s_ctx.port, refadr, ECT_REG_DCSOF, (uint16)sizeof(rt_ref), &rt_ref, EC_TIMEOUTRET) <= 0) ||
+       (ecx_FPRD(&s_ctx.port, refadr, ECT_REG_DCSYSOFFSET, (uint16)sizeof(off_ref), &off_ref, EC_TIMEOUTRET) <= 0) ||
+       (ecx_FPRD(&s_ctx.port, s->configadr, ECT_REG_DCSOF, (uint16)sizeof(rt_i), &rt_i, EC_TIMEOUTRET) <= 0))
+   {
+      return 0;
+   }
+   off = (int64)etohll(rt_ref) + (int64)etohll(off_ref) + (int64)s->pdelay - (int64)etohll(rt_i);
+   *off_out = off;
+   off = (int64)htoell(off);
+   dly = (int32)htoel(s->pdelay);
+   if ((ecx_FPWR(&s_ctx.port, s->configadr, ECT_REG_DCSYSOFFSET, (uint16)sizeof(off), &off, EC_TIMEOUTRET) <= 0) ||
+       (ecx_FPWR(&s_ctx.port, s->configadr, ECT_REG_DCSYSDELAY, (uint16)sizeof(dly), &dly, EC_TIMEOUTRET) <= 0))
+   {
+      return 0;
+   }
+   /* reset this slave's time control loop filter (as step 8 at start-up) */
+   if (ecx_FPRD(&s_ctx.port, s->configadr, ECT_REG_DCSPEEDCNT, (uint16)sizeof(sc), &sc, EC_TIMEOUTRET) > 0)
+   {
+      (void)ecx_FPWR(&s_ctx.port, s->configadr, ECT_REG_DCSPEEDCNT, (uint16)sizeof(sc), &sc, EC_TIMEOUTRET);
+   }
+#if APP_DC_REINIT_FRAMES > 0U
+   if (!s_dc_burst_used)
+   {
+      int64 dct;
+      uint32_t k;
+
+      s_dc_burst_used = 1;
+      for (k = 0U; k < APP_DC_REINIT_FRAMES; k++)
+      {
+         dct = 0;
+         (void)ecx_FRMW(&s_ctx.port, refadr, ECT_REG_DCSYSTIME, (uint16)sizeof(dct), &dct, EC_TIMEOUTRET);
+      }
+      *frames_out = APP_DC_REINIT_FRAMES;
+   }
+#endif
+   if (dc_sync0_wanted(i))
+   {
+      ecx_dcsync0(&s_ctx, (uint16)i, TRUE, (uint32)s_period, (int32)APP_DC_SYNC0_SHIFT_NS);
+   }
+   return 1;
+}
+
+/* PO2SOconfig hook (SOEM calls it in PRE-OP, before the SAFE-OP request) */
+static int dc_po2so_hook(ecx_contextt *ctx, uint16 slave)
+{
+   int i = (int)slave;
+   int64 off0 = 0;
+
+   (void)ctx;
+   if (!s_dc_on || (i >= EC_MAXSLAVE) || !s_ctx.slavelist[i].hasdc)
+   {
+      return 0;
+   }
+   s_dc_rs_diffok[i] = 0U;
+   if (ecx_FPRD(&s_ctx.port, s_ctx.slavelist[i].configadr, ECT_REG_DCSYSOFFSET, (uint16)sizeof(off0), &off0,
+                EC_TIMEOUTRET) <= 0)
+   {
+      s_dc_rs[i] = DC_RS_FAIL;
+      return 0;
+   }
+   if (etohll(off0) != 0)
+   {
+      s_dc_rs[i] = DC_RS_NONE;                 /* not power-cycled: intact */
+      return 0;
+   }
+   if (i == (int)s_ctx.slavelist[0].DCnext)
+   {
+      s_dc_rs[i] = DC_RS_REF;
+      return 0;
+   }
+   if (dc_slave_reinit(i, &s_dc_rs_off[i], &s_dc_rs_frames[i]))
+   {
+      s_dc_rs[i] = DC_RS_OK;
+      if ((s_dc_rs_frames[i] > 0U) && dc_is_diff_slave(i))
+      {
+         s_dc_rs_diffok[i] = dc_read_diff(i, &s_dc_rs_diff[i], EC_TIMEOUTRET) ? 1U : 0U;
+      }
+   }
+   else
+   {
+      s_dc_rs[i] = DC_RS_FAIL;
+   }
+   return 0;
+}
+
+static void dc_register_hooks(void)
+{
+   int i;
+
+   for (i = 1; (i <= s_ctx.slavecount) && (i < EC_MAXSLAVE); i++)
+   {
+      if (s_ctx.slavelist[i].hasdc)
+      {
+         s_ctx.slavelist[i].PO2SOconfig = &dc_po2so_hook;
+      }
+   }
+}
+#endif /* APP_DC_REINIT */
+
+/* 0x0981 of slave i -> g_ecat.dc_sync0_mask / slave[i].dcsync0 */
+static uint8 dc_sync0_readback(int i, int *ok)
 {
    uint8 act = 0U;
-   int ok;
 
-   if (!s_dc_on || !s_ctx.slavelist[i].hasdc)
+   *ok = ecx_FPRD(&s_ctx.port, s_ctx.slavelist[i].configadr, ECT_REG_DCSYNCACT, (uint16)sizeof(act), &act,
+                  EC_TIMEOUTRET) > 0;
+   if (i < 32)
+   {
+      if (*ok && ((act & 0x03U) == 0x03U))
+      {
+         g_ecat.dc_sync0_mask |= (1UL << i);
+      }
+      else
+      {
+         g_ecat.dc_sync0_mask &= ~(1UL << i);
+      }
+   }
+   if (i <= (int)APP_MAX_SLAVES)
+   {
+      g_ecat.slave[i].dcsync0 = (*ok && ((act & 0x03U) == 0x03U)) ? 1U : 0U;
+   }
+   return act;
+}
+
+/* After check_state() reconfigured DC slave i: report what the hook did,
+ * keep the SYNC0 bookkeeping true, queue a retry when the restore failed. */
+static void dc_slave_recovered(int i)
+{
+   uint8 act;
+   int ok, isref;
+   uint8_t rs = 0U;
+
+   if (!s_dc_on || (i >= EC_MAXSLAVE) || !s_ctx.slavelist[i].hasdc)
    {
       return;
    }
    g_ecat.dc_recovered++;
-   ok = ecx_FPRD(&s_ctx.port, s_ctx.slavelist[i].configadr, ECT_REG_DCSYNCACT, (uint16)sizeof(act), &act,
-                 EC_TIMEOUTRET) > 0;
-   if (!ok || ((act & 0x03U) != 0x03U))
+   isref = (i == (int)s_ctx.slavelist[0].DCnext);
+#if APP_DC_REINIT
+   rs = s_dc_rs[i];
+   s_dc_rs[i] = DC_RS_NONE;
+#endif
+   act = dc_sync0_readback(i, &ok);
+#if APP_DC_REINIT
+   if (rs == DC_RS_OK)
    {
-      if (i < 32)
+      g_ecat.dc_restored++;
+      if (s_dc_rs_diffok[i])
       {
-         g_ecat.dc_sync0_mask &= ~(1UL << i);
+         app_log("DC: slave %d power-cycled: DC set-up restored in PRE-OP (offset %lld ns, delay %d ns, "
+                 "%u FRMW), 0x092C %d ns, 0x0981 %s0x%02x, SYNC0 %s",
+                 i, (long long)s_dc_rs_off[i], (int)s_ctx.slavelist[i].pdelay, (unsigned)s_dc_rs_frames[i],
+                 (int)s_dc_rs_diff[i], ok ? "" : "read failed, ", (unsigned)act,
+                 ((act & 0x03U) == 0x03U) ? "active" : (dc_sync0_wanted(i) ? "OFF" : "off (not in the mask)"));
       }
-      if (i <= (int)APP_MAX_SLAVES)
+      else
       {
-         g_ecat.slave[i].dcsync0 = 0U;
+         app_log("DC: slave %d power-cycled: DC set-up restored in PRE-OP (offset %lld ns, delay %d ns, "
+                 "%u FRMW; 0x092C follows with the cyclic FRMW), 0x0981 %s0x%02x, SYNC0 %s",
+                 i, (long long)s_dc_rs_off[i], (int)s_ctx.slavelist[i].pdelay, (unsigned)s_dc_rs_frames[i],
+                 ok ? "" : "read failed, ", (unsigned)act,
+                 ((act & 0x03U) == 0x03U) ? "active" : (dc_sync0_wanted(i) ? "OFF" : "off (not in the mask)"));
+      }
+      return;
+   }
+   if (rs == DC_RS_FAIL)
+   {
+      s_dc_retry[i] = 1U;
+      app_log("DC: slave %d power-cycled: DC restore failed in PRE-OP; retried at the next state checks", i);
+      return;
+   }
+#endif
+   if (isref && (rs != 0U))
+   {
+      app_log("DC: slave %d is the reference clock and was power-cycled: its system time restarted, DC "
+              "set-up NOT restored (the other DC slaves no longer follow it); 0x0981 %s0x%02x",
+              i, ok ? "" : "read failed, ", (unsigned)act);
+      return;
+   }
+   app_log("DC: slave %d reconfigured by the state check: DC set-up intact (not power-cycled)%s, 0x0981 %s0x%02x, "
+           "SYNC0 %s", i, APP_DC_REINIT ? "" : " or not checked (APP_DC_REINIT=0)", ok ? "" : "read failed, ",
+           (unsigned)act, ((act & 0x03U) == 0x03U) ? "active" : "OFF");
+}
+
+#if APP_DC_REINIT
+/* check_state(): retry failed restores of slaves that are SAFE-OP or OP */
+static void dc_retry_restores(void)
+{
+   int i, ok;
+   int64 off;
+   uint32_t fr;
+   uint8 act;
+
+   for (i = 1; (i <= s_ctx.slavecount) && (i < EC_MAXSLAVE); i++)
+   {
+      int64 off0 = 0;
+
+      if (!s_dc_retry[i] || ((s_ctx.slavelist[i].state & 0x0FU) < EC_STATE_SAFE_OP))
+      {
+         continue;
+      }
+      /* only a slave whose offset is really gone: if the hook's read just
+       * failed, the set-up may be intact and must not be rewritten in OP */
+      if (ecx_FPRD(&s_ctx.port, s_ctx.slavelist[i].configadr, ECT_REG_DCSYSOFFSET, (uint16)sizeof(off0), &off0,
+                   EC_TIMEOUTRET) <= 0)
+      {
+         continue;                          /* read failed: next check  */
+      }
+      if (etohll(off0) != 0)
+      {
+         s_dc_retry[i] = 0U;
+         app_log("DC: slave %d DC set-up found intact on retry; nothing restored", i);
+         continue;
+      }
+      if (dc_slave_reinit(i, &off, &fr))
+      {
+         s_dc_retry[i] = 0U;
+         g_ecat.dc_restored++;
+         act = dc_sync0_readback(i, &ok);
+         app_log("DC: slave %d DC set-up restored on retry (offset %lld ns, %u FRMW), 0x0981 0x%02x", i,
+                 (long long)off, (unsigned)fr, (unsigned)act);
       }
    }
-   app_log("DC: slave %d reconfigured by the state check: 0x0981 %s0x%02x, SYNC0 %s; its DC set-up "
-           "(system time offset, delay, SYNC0) is NOT restored%s",
-           i, ok ? "" : "read failed, ", (unsigned)act, ((act & 0x03U) == 0x03U) ? "still active" : "OFF",
-           (i == (int)s_ctx.slavelist[0].DCnext)
-              ? " (reference clock: its system time restarted, the other DC slaves no longer follow it)"
-              : "");
 }
+#endif
 #endif /* APP_DC */
 
 #if APP_PD
@@ -1143,8 +1420,11 @@ static void check_state(void)
    ec_groupt *grp = &s_ctx.grouplist[0];
 
    g_ecat.state_checks++;
+#if APP_DC && APP_DC_REINIT && (APP_DC_REINIT_FRAMES > 0U)
+   s_dc_burst_used = 0;             /* at most one drift burst per pass */
+#endif
    ecx_readstate(&s_ctx);
-   for (i = 1; i <= s_ctx.slavecount; i++)
+   for (i = 1; (i <= s_ctx.slavecount) && (i < EC_MAXSLAVE); i++)  /* SOEM keeps slavecount < EC_MAXSLAVE */
    {
       ec_slavet *s = &s_ctx.slavelist[i];
       uint16 prev = 0U;
@@ -1233,23 +1513,56 @@ static void check_state(void)
             if (s->state == EC_STATE_NONE)
             {
                s->islost = TRUE;
+               g_ecat.slaves_lost++;
+               app_log("state check: slave %d lost (no answer at its station address 0x%04x)", i,
+                       (unsigned)s->configadr);
             }
          }
       }
-      else if (s->islost)
+      /* A separate test, as in SOEM's ec_sample (samples/ec_sample/
+       * ec_sample.c:159-174), not an "else" of the not-OP branch above: a
+       * lost slave is never OP, so as an "else" this never ran and a
+       * power-cycled slave (station address gone, state NONE) was never
+       * recovered (seen on hardware). */
+      if (s->islost)
       {
-         if (s->state != EC_STATE_NONE)
+         if (s->state <= EC_STATE_INIT)
          {
-            s->islost = FALSE;
+            /* ecx_recover_slave() returns 1 without writing anything when
+             * the address at this position is already right (src/
+             * ec_config.c:1632-1635, e.g. a few lost frames): read it first
+             * so the log says which case it was.  Recoveries are counted by
+             * the reconfiguration that follows (above), not here. */
+            uint16 adr = 0U;
+            int had = (ecx_APRD(&s_ctx.port, (uint16)(1 - i), ECT_REG_STADR, (uint16)sizeof(adr), &adr,
+                                EC_TIMEOUTRET) > 0) && (etohs(adr) == s->configadr);
+
+            if (ecx_recover_slave(&s_ctx, (uint16)i, EC_TIMEOUTRET))
+            {
+               s->islost = FALSE;
+               if (!had)
+               {
+                  g_ecat.addr_restores++;
+               }
+               app_log(had ? "state check: slave %d answers again at position %d, station address 0x%04x unchanged"
+                           : "state check: slave %d recovered at position %d, station address 0x%04x restored",
+                       i, i, (unsigned)s->configadr);
+            }
          }
-         else if (ecx_recover_slave(&s_ctx, (uint16)i, EC_TIMEOUTRET))
+         else
          {
             s->islost = FALSE;
-            g_ecat.recoveries++;
+            app_log("state check: slave %d found again (state 0x%02x)", i, (unsigned)s->state);
          }
       }
       copy_slave(i);
    }
+#if APP_DC && APP_DC_REINIT
+   if (s_dc_on)
+   {
+      dc_retry_restores();
+   }
+#endif
    grp->docheckstate = notop ? TRUE : FALSE;
 }
 
@@ -1689,18 +2002,23 @@ static void cyclic_loop(void)
          echo_eval(pattern, wkc == g_ecat.expected_wkc);
       }
 #if APP_DC
-      toff = s_dc_on ? dc_pi(wkc, exec, t0) : 0;
+      toff = s_dc_on ? dc_pi(wkc, exec, t0, lat) : 0;
 #endif
 
       /* ---- next deadline: fixed grid (moved by the DC PI, if on), skip
-       *      (and count) missed slots ----------------------------------- */
+       *      (and count) missed slots; a skipped slot keeps the learned
+       *      rate, like a cycle without a DC sample ------------------- */
       next = (uint64_t)((int64_t)next + (int64_t)period + toff);
       now = now_ns();
       if (now >= next)
       {
          missed = (uint32_t)((now - next) / period) + 1U;
          g_ecat.overruns += missed;
+#if APP_DC
+         next = (uint64_t)((int64_t)next + (int64_t)missed * ((int64_t)period + (s_dc_on ? dc_rate() : 0)));
+#else
          next += (uint64_t)missed * period;
+#endif
       }
       if ((APP_MAX_CYCLES != 0U) && (g_ecat.cycles >= (uint64_t)APP_MAX_CYCLES))
       {
@@ -1980,7 +2298,7 @@ void ecat_app_isr(void)
       echo_eval(pattern, wkc == g_ecat.expected_wkc);
    }
 #if APP_DC
-   toff = s_dc_on ? dc_pi(wkc, exec, t0) : 0;
+   toff = s_dc_on ? dc_pi(wkc, exec, t0, lat) : 0;
 #endif
 
    /* ---- next deadline: fixed grid (moved by the DC PI, if on); a deadline
@@ -1991,7 +2309,11 @@ void ecat_app_isr(void)
    {
       missed = (uint32_t)((now + APP_ISR_MIN_ARM_NS - s_next) / period) + 1U;
       g_ecat.overruns += missed;
+#if APP_DC
+      s_next = (uint64_t)((int64_t)s_next + (int64_t)missed * ((int64_t)period + (s_dc_on ? dc_rate() : 0)));
+#else
       s_next += (uint64_t)missed * period;
+#endif
    }
    s_fire = s_next - s_spin_ns;
    if (s_fire < (now + APP_ISR_MIN_ARM_NS))
@@ -2599,6 +2921,9 @@ int ecat_app_run(const char *ifname)
    {
       dc_setup();
       s_dc_on = 1;
+#if APP_DC_REINIT
+      dc_register_hooks();   /* after the mapping: only reconfigs call it */
+#endif
       g_ecat.dc_enabled = 1U;
    }
    else

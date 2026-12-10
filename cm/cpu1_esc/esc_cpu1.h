@@ -72,6 +72,7 @@ typedef struct
     uint32_t echo_isr_max;   /* longest interrupt echo, IPC counter ticks    */
     uint32_t mask_changes;   /* AL event mask switches (TRIG_SYNC0)          */
     uint32_t sm0_skipped;    /* SM0 buffers consumed but not echoable        */
+    uint32_t test_resets;    /* esc_cpu1_test_reset() calls                  */
 } esc_cpu1_state_t;
 
 /* What starts an echo.
@@ -135,6 +136,12 @@ void esc_cpu1_poll(void);
  * Call after Interrupt_initModule() / Interrupt_initVectorTable() and
  * esc_cpu1_init(); returns the trigger in use. */
 uint16_t esc_cpu1_start_irq(void);
+
+/* Test only: emulate a power cycle of this slave while the master runs.
+ * Masks the echo interrupts, repeats esc_cpu1_init() (ESC and PHY reset,
+ * SII reload: AL state INIT, station address, SyncManagers, FMMUs and DC
+ * settings are gone) and esc_cpu1_start_irq().  Returns the init flags. */
+uint16_t esc_cpu1_test_reset(uint16_t pdi_emulation);
 
 uint16_t esc_cpu1_read16(uint16_t esc_addr);
 void     esc_cpu1_write16(uint16_t esc_addr, uint16_t value);

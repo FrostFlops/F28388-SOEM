@@ -1,7 +1,7 @@
 /*
  * nic_cm.c -- polled raw-Ethernet NIC layer for the F28388D CM EMAC.
- *             See nic_cm.h for the contract. Derived from
- *             research/01_cm_emac_sketch/nic_cm_sketch.c (reviewed again
+ *             See nic_cm.h for the contract. Derived from an
+ *             earlier sketch of this layer (reviewed again
  *             against the driver source for this file).
  *
  * Driver = C2000Ware 26.02 driverlib_cm (ethernet.c / ethernet.h), linked
@@ -10,7 +10,7 @@
  *   C:/ti/C2000Ware_26_02_00_00/driverlib/f2838x/driverlib_cm/ethernet.c
  * and "ETH.h:N" to ethernet.h in the same folder.
  *
- * Status: run on hardware (hw/run1, hw/run3, hw/run4 RESULTS.md).
+ * Status: run on hardware.
  */
 #include <stdint.h>
 #include <stdbool.h>
@@ -571,8 +571,8 @@ int nic_link_update(nic_link_t *l)
         return(NIC_ERR_NOT_OPEN);
     }
     /* PHYSTS.0 is a copy of the BMSR link bit, which is latched low (RC)
-     * and is not cleared by reading PHYSTS (DP83822 SNLS505H Table 8-16,
-     * research/04_work/ref/dp83822_snls505h.txt:3840-3845). After the AN
+     * and is not cleared by reading PHYSTS (DP83822 datasheet SNLS505H,
+     * Table 8-16). After the AN
      * restart in nic_open() the latch holds "link down" until BMSR is read,
      * so without this read PHYSTS never shows the link (found on hardware
      * 2026-12-09: 601 polls, PHYSTS.0 = 0 while BMSR said link up). */

@@ -1,6 +1,0 @@
-# sha256  file  load=ELF load-section digest (hw/tools/elfload.py)
-817c754bb26c7224348fe17a229b16c1bdc70055735050787647ef7aa250ec6a  ecat_cm_isr/CM_FLASH/ecat_cm_isr.out  load=a8374f7ec3f8b681
-d53c9c8b8db8e1dd1b9275d1c7c6f15644822fe418623c5ae37194e8e3339f8d  ecat_cm_master/CM_FLASH/ecat_cm_master.out  load=f3df489a2fd68a7b
-25458743ec49a45131df175957953dcff99820a77ffc179f27fb0bcf011fe9e1  ecat_cm_slaveinfo/CM_FLASH/ecat_cm_slaveinfo.out  load=d9eb05df22cf88c5
-bebcbdcdbc2119e0cbc282943e5db7c032a08a1d5488a30c00494d0b3fb591a3  ecat_cpu1_esc/CPU1_FLASH/ecat_cpu1_esc.out  load=d1f3a5d59278609b
-4cc277c3db5d5b7f58c2c2935cb442dfb56106dd4e15efff548655124129a94f  ecat_cpu1_esc/CPU1_RAM/ecat_cpu1_esc.out  load=80cad34b7d37ec2d

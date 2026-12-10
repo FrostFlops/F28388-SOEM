@@ -77,8 +77,8 @@ typedef struct
  * called from an interrupt. Such misuse is counted
  * (osal_f2838x_cm_mutex_misuse()).
  *
- * Cyclic interrupt (OSAL_F2838X_CM_LOCK_BASEPRI != 0, research/02 section
- * 7.3 phase B): the process-data exchange runs in ONE timer interrupt whose
+ * Cyclic interrupt (OSAL_F2838X_CM_LOCK_BASEPRI != 0,
+ * phase B): the process-data exchange runs in ONE timer interrupt whose
  * NVIC priority is masked by BASEPRI = OSAL_F2838X_CM_LOCK_BASEPRI, the
  * rest of SOEM runs in thread mode. A lock in thread mode raises BASEPRI to
  * that value (nesting over all mutexes, the outermost unlock restores the

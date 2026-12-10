@@ -15,13 +15,13 @@
  *     Ethernet + RTS is larger. Sector 0 holds only the small sections
  *     (.cinit, .pinit, .switch, the .TI.ramfunc load image), so .cinit can
  *     no longer be squeezed out by .text (the #10099 failure of the stock
- *     .cmd, cm/README.md section 3.3).
+ *     .cmd, cm/README.md section 4.1).
  *  2. .vftable (startup_cm.c vectorTableFlash, the table VTOR points to in
  *     _FLASH builds, cm.c:89) is placed in C0RAM instead of flash. The
  *     table is initialised, non-const data; with --rom_model the linker
  *     emits it as a cinit copy record, so in flash its run image is never
  *     programmed (seen in the map of every CM_FLASH image, cm/README.md
- *     section 7) and a fault would vector into erased flash. In RAM the
+ *     section 4.3) and a fault would vector into erased flash. In RAM the
  *     same cinit record produces a valid table before main(). Its
  *     DATA_ALIGN(1024) satisfies the VTOR alignment.
  *  3. .stack stays in C1RAM; the stack size comes from build.py

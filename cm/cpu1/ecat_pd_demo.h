@@ -9,9 +9,9 @@
  * flag with ECAT_PD_DEMO_TRIGGER=1):
  *   - ecat_pd_cpu1_begin(): newest consistent input image
  *   - finds the demo slave in the master's layout: name prefix
- *     ECAT_PD_DEMO_NAME, 32 out / 32 in bits (hw/run3: slave 2
+ *     ECAT_PD_DEMO_NAME, 32 out / 32 in bits (test chain: slave 2
  *     "C2K_ESC_TEST", whose PDI side echoes out word 0 into in word 1 and
- *     puts its own counter into in word 0; esc_sim on the host: same words)
+ *     puts its own counter into in word 0; the host simulator: same words)
  *   - writes out word 0 = tick number (low 16 bits), word 1 = its
  *     complement, enables CPU1's outputs, ecat_pd_cpu1_end()
  *   - checks the inputs and measures (IPC counter = one time base on all

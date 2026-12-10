@@ -19,6 +19,8 @@ with open(out, 'wb') as f:
         b = s.read(4096)
         if b:
             b = b.replace(b'\r', b'')
+            # drop UART noise (e.g. at reset): keep printable ASCII, \n, \t
+            b = bytes(c for c in b if c in (9, 10) or 32 <= c < 127)
             f.write(b)
             f.flush()
             n += len(b)

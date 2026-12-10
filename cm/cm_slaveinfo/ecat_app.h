@@ -8,12 +8,12 @@
  * process-data echo check APP_ECHO_*, (c) distributed clocks APP_DC_*,
  * (d) CPU1 process-data interface APP_PD, (e) the cycle in a timer
  * interrupt APP_ISR. Without APP_ISR everything stays single-context and
- * polled (research/02 phase A); APP_ISR=1 is phase B.
+ * polled (phase A); APP_ISR=1 is phase B.
  *
  * ecat_app.c is platform independent: it uses only the public SOEM API
  * (soem/soem.h, osal.h) and the three platform hooks below. The CM main
  * (main_cm.c) implements them with the MSGRAM log and the EMAC glue; the
- * host test (cm/soem_port/test/host/) implements them with printf so the
+ * Linux host test implements them with printf so the
  * same file runs against a simulated slave on Linux.
  *
  * Not a copy of the upstream samples: the call sequence follows them
@@ -69,7 +69,7 @@
 #endif
 #define APP_ID_ANY          0xFFFFFFFFUL /* table field: do not check */
 /* Entries {vendor, product, revision, name}; name 0 or "" = not checked
- * (exact match otherwise). Default = the hardware chain of hw/run3:
+ * (exact match otherwise). Default = the two-slave test chain:
  * 28388 J4 -> F28P65 ESC (TI SII) -> 28388 on-chip ESC ("C2K_ESC_TEST"). */
 #ifndef APP_ID_TABLE
 #define APP_ID_TABLE \
@@ -99,7 +99,7 @@
  * earlier. Layout of both known echo slaves (same words):
  *   28388 + cm/cpu1_esc ESC_CPU1_ECHO: in = {CPU1 counter (+1 per ~1 ms
  *     CPU1 poll, independent of the master), out word 0, ...}
- *   esc_sim (lubancat/README_soem_sim.md 4.2): in = {Counter (+1 per master
+ *   the host-test slave simulator: in = {Counter (+1 per master
  *     read), Echo Out1}; echo lag 1 cycle with LRW, 2 with LRD+LWR.
  * Writes the outputs of matching slaves: test slaves only. */
 #ifndef APP_ECHO_CHECK
@@ -167,6 +167,13 @@
 #ifndef APP_DC_SYNC0_SHIFT_NS
 #define APP_DC_SYNC0_SHIFT_NS 0    /* SYNC0 at DC time = shift (mod cycle)   */
 #endif
+/* After the state check recovered a DC slave that is not the reference
+ * clock (power-cycled: offset, delay and SYNC0 gone), set its system time
+ * offset (0x0920) and delay (0x0928) again from one latched frame and
+ * restart SYNC0 (ecx_dcsync0, same grid).  0 = only report, as before. */
+#ifndef APP_DC_REINIT
+#define APP_DC_REINIT       1
+#endif
 #ifndef APP_DC_MASTER_OFFSET_NS
 /* target DC phase of the master's frame at the reference clock: half a
  * cycle after SYNC0, i.e. (APP_DC_SYNC0_SHIFT_NS + cycle/2) mod cycle
@@ -192,11 +199,17 @@
 #endif                             /* <= APP_DC_COARSE_NS/2: one step. Above  */
                                    /* APP_DC_COARSE_NS the PI runs P-only on  */
                                    /* the error clamped to +-APP_DC_COARSE_NS */
-#ifndef APP_DC_EXEC_MAX_US
-#define APP_DC_EXEC_MAX_US  (APP_CYCLE_US / 4U) /* DC sample only if send+receive */
-#endif                             /* took at most this: ctx.DCtime is when the */
-                                   /* frame passed the reference clock, a late  */
-                                   /* reply says nothing about the send time    */
+#ifndef APP_DC_EXEC_MAX_US         /* DC sample only if send+receive took at  */
+#define APP_DC_EXEC_MAX_US  (((APP_CYCLE_US / 4U) > 100U) ? (APP_CYCLE_US / 4U) : 100U)
+#endif                             /* most this: ctx.DCtime is when the frame */
+                                   /* passed the reference clock, a late reply */
+                                   /* says nothing about the send time. Floor  */
+                                   /* 100 us: a frame takes 40-51 us on the    */
+                                   /* board, so cycle/4 alone rejected every   */
+                                   /* sample at 125 us (seen on the board)     */
+#ifndef APP_DC_LATE_MAX_US
+#define APP_DC_LATE_MAX_US  20U    /* DC sample only if the cycle started at */
+#endif                             /* most this late (normal: 0..3.4 us)     */
 #ifndef APP_DC_JUMP_NS
 #define APP_DC_JUMP_NS      20000  /* consistency gate: |(DC time step) - (send  */
 #endif                             /* time step)| between samples above this: */
@@ -226,7 +239,7 @@
 #endif
 
 /* ---- (e) phase B: the cycle in a timer interrupt ------------------------------
- * APP_ISR=1 (targets ecat_cm_isr, ecat_cm_isr_dc; research/02 section 7.3
+ * APP_ISR=1 (targets ecat_cm_isr, ecat_cm_isr_dc;
  * phase B): bring-up, slave list and the OP request stay as before; then
  * the process-data exchange runs in a timer interrupt (platform hooks
  * app_isr_* below; CM: cm_slaveinfo/ecat_isr_cm.c, CM CPU timer 0) and
@@ -246,6 +259,17 @@
  * traffic is done by the main loop with blocking calls instead. */
 #ifndef APP_ISR
 #define APP_ISR             0
+#endif
+/* Static drift compensation for a restored slave (APP_DC_REINIT): separate
+ * FRMW 0x0910 from the main loop, as at start-up.  Only with the cycle in
+ * the interrupt (it keeps running); the polled loop would stop for
+ * ~0.6 s, so there the cyclic FRMW alone converges (~15 s on hardware). */
+#ifndef APP_DC_REINIT_FRAMES
+#if APP_ISR
+#define APP_DC_REINIT_FRAMES APP_DC_STATIC_FRAMES
+#else
+#define APP_DC_REINIT_FRAMES 0U
+#endif
 #endif
 #ifndef APP_ISR_SPIN_US
 #define APP_ISR_SPIN_US     20U    /* interrupt this much before the deadline, */
@@ -395,6 +419,9 @@ typedef struct
    uint64_t exec_sum;
    uint32_t lat_hist[12];        /* lateness: <1,<2,<4,..,<512 us, <1 ms, >=1 ms */
    uint32_t state_checks, recoveries, op_requests;
+   uint32_t slaves_lost;         /* state check: a slave stopped answering  */
+   uint32_t addr_restores;       /* station address written again by
+                                    ecx_recover_slave (power-cycled slave)  */
    uint32_t recover_deferred;    /* reconfigure postponed: state not valid,
                                     or not seen in two checks in a row     */
    int64_t  dctime;              /* ctx.DCtime after the last cycle        */
@@ -428,6 +455,10 @@ typedef struct
    uint32_t dc_samples;          /* cycles evaluated by the PI             */
    uint32_t dc_skipped;          /* cycles without a valid DC time (no frame) */
    uint32_t dc_slow;             /* cycles not used: send+receive > APP_DC_EXEC_MAX_US */
+   uint32_t dc_held;             /* cycles without a usable sample: the
+                                    integral term (learned rate) applied   */
+   uint32_t dc_late;             /* ... of them: the cycle started more
+                                    than APP_DC_LATE_MAX_US late           */
    uint32_t dc_jumps;            /* samples not used: DC time did not advance
                                     like the send time (APP_DC_JUMP_NS)    */
    uint32_t dc_coarse_steps;     /* one-step realignments                  */
@@ -444,9 +475,9 @@ typedef struct
    int32_t  dc_sec_toff_min, dc_sec_toff_max;
    uint32_t dc_sec_n;
    uint32_t dc_diff_reads, dc_diff_fail;   /* 0x092C reads (all slaves)    */
-   uint32_t dc_recovered;        /* DC slaves reconfigured by the state check:
-                                    their DC set-up (offset, delay, SYNC0)
-                                    is NOT restored, see check_state()     */
+   uint32_t dc_recovered;        /* DC slaves reconfigured by the state check */
+   uint32_t dc_restored;         /* ... whose DC set-up was restored
+                                    (APP_DC_REINIT, not the reference)     */
 #if APP_ISR
    /* (e) cycle in a timer interrupt; times in ns unless noted. "entry" =
     * interrupt entry - programmed time; "start" = send - deadline (with the
@@ -488,7 +519,7 @@ extern volatile app_ecat_t g_ecat;
 /* run the whole application on adapter ifname; returns when done/stopped */
 int ecat_app_run(const char *ifname);
 
-/* ---- platform hooks (main_cm.c / test/host/main_host.c) ---------------- */
+/* ---- platform hooks (main_cm.c / the Linux host test) ------------------ */
 void app_log(const char *fmt, ...);        /* one line, '\n' appended     */
 void app_log_flush(uint32_t max_wait_ms);  /* let the log drain (non-RT)  */
 void app_background(void);                 /* slack-time housekeeping, no SOEM calls */

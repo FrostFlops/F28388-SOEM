@@ -17,7 +17,7 @@
  * transmission, or any non-EtherCAT frame afterwards (see
  * oshw_mac_f2838x_emac.h). That is a heuristic: the wiring is the safety.
  *
- * Status: run on hardware (hw/run3, hw/run4 RESULTS.md).
+ * Status: run on hardware.
  */
 #include <stdint.h>
 #include <stdarg.h>

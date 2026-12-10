@@ -9,9 +9,8 @@ without c2k.py. Invokes the TI compilers directly, one file at a time
   python build.py --list              # targets, groups, files, include order
   python build.py --rebuild           # ignore up-to-date checks
   python build.py --clean             # delete out/<target>/<config>
-  python build.py soem_layout_check   # compile-only demo of the SOEM layout
 
-Outputs (out-of-tree): E:/C2000/ecat_master/cm/out/<target>/<config>/
+Outputs (out-of-tree): <repo>/cm/out/<target>/<config>/
   obj/<group>/<file>.obj (+ .d dependency, .cmd.json command signature,
                           .diag.json compiler output + diagnostic counts)
   gen/                     generated headers

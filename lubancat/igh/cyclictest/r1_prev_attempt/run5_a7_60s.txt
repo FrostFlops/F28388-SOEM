@@ -1,2 +1,0 @@
-# /dev/cpu_dma_latency set to 0us
-T: 0 (28017) P:90 I:1000 C:  60000 Min:      6 Act:   10 Avg:   11 Max:     143

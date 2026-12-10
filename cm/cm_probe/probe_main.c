@@ -26,7 +26,7 @@
  *      timestamp) and, as a cross-check, from the IPC counter.
  *   7. Statistics in g_probe (debugger) and a log line per second.
  *
- * Status: run on hardware (hw/run1, hw/run3 RESULTS.md).
+ * Status: run on hardware.
  */
 #include <stdint.h>
 #include <string.h>

@@ -27,7 +27,7 @@
  * (ECAT_C1F_SCOPE_TO_CM, CPU1 target ecat_cpu1_esc_scope); otherwise the
  * writes go to the CM's own GPIO data registers and have no effect.
  *
- * Status: run on hardware (hw/run4 RESULTS.md, s4-s7).
+ * Status: run on hardware.
  */
 #ifndef ECAT_ISR_CM_H
 #define ECAT_ISR_CM_H

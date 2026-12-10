@@ -3,7 +3,7 @@
  * See ecat_pd_cm.h (behaviour) and common/ecat_pd_ipc.h (shared layout,
  * seqlock protocol). Platform independent; compiled into the CM image only
  * when the target asks for it (build/targets.py, ecat_cm_pd), and into the
- * host tests (cm/soem_port/test/host: test_pd.c, main_host.c).
+ * Linux host tests.
  *
  * Cost per cycle (the copies are 32-bit word accesses to the MSGRAM):
  *   pd_cm_outputs: two IPC counter reads, a few header words, obytes/4

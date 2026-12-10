@@ -4,7 +4,7 @@
  * targets.py); needs the port's BASEPRI mutexes and the interrupt-safe IPC
  * counter read of cm_time.c (CM_TIME_IRQ_SAFE=1), both set by the target.
  *
- * Status: run on hardware (hw/run4 RESULTS.md, s4-s7).
+ * Status: run on hardware.
  */
 #include <stdint.h>
 #include "driverlib_cm.h"
@@ -39,9 +39,15 @@ static uint32_t s_tpus;              /* IPC counter ticks per us          */
 
 __interrupt void cm_cycle_isr(void);
 
-/* the timer interrupt: one cycle */
+/* the timer interrupt: one cycle.  The CPU timer reloads its period and
+ * keeps counting after it fires; stop it first, so that an interrupt body
+ * longer than the programmed delay (short cycles: at 125 us the body is
+ * ~80 us and the delay ~45 us) does not leave a second, early interrupt
+ * pending (seen on hardware as isr_early = one per cycle).
+ * app_isr_arm() programs and restarts it. */
 __interrupt void cm_cycle_isr(void)
 {
+   CPUTimer_stopTimer(CYC_TIMER);
    CPUTimer_clearOverflowFlag(CYC_TIMER);
    ecat_app_isr();
 }
